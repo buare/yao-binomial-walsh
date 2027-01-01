@@ -222,11 +222,11 @@ It needs only the standard library. It checks every identity above exhaustively 
 
 ## 引用 · Cite
 
-> Chen, Chi-Tsung (2027). *六爻同構 Six Lines, One Structure* (1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25858543
+> Chen, Chi-Tsung (2027). *六爻同構 Six Lines, One Structure* (1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25862047
 
-[10.5281/zenodo.25858542](https://doi.org/10.5281/zenodo.25858542) 永遠指向最新版，[10.5281/zenodo.25858543](https://doi.org/10.5281/zenodo.25858543) 固定是 1.0.0 版。
+[10.5281/zenodo.25858542](https://doi.org/10.5281/zenodo.25858542) 永遠指向最新版。[10.5281/zenodo.25862047](https://doi.org/10.5281/zenodo.25862047) 固定是 1.1.0 版，[10.5281/zenodo.25858543](https://doi.org/10.5281/zenodo.25858543) 固定是 1.0.0 版。
 
-The first DOI always resolves to the latest version; the second is fixed to version 1.0.0.
+The first DOI always resolves to the latest version; the others are fixed to versions 1.1.0 and 1.0.0.
 
 ## 授權 · License
 

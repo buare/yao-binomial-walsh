@@ -16,6 +16,9 @@ identifiers:
     value: 10.5281/zenodo.25858542
     description: "所有版本，永遠指向最新版 All versions, resolves to the latest"
   - type: doi
+    value: 10.5281/zenodo.25862047
+    description: "1.1.0 版 Version 1.1.0"
+  - type: doi
     value: 10.5281/zenodo.25858543
     description: "1.0.0 版 Version 1.0.0"
 keywords:
