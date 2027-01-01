@@ -3,6 +3,8 @@
 **中國卦爻傳統與二項式、Walsh 函數的現代表達**
 **The Chinese hexagram tradition in the modern language of binomials and Walsh functions**
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25858542-blue)](https://doi.org/10.5281/zenodo.25858542)
+
 作者 Author：Chi-Tsung Chen（buare）
 
 六十四卦、(x+y)⁶ 的展開式、64×64 的 Walsh 矩陣，是同一個結構的三種寫法。本專案把三者逐項對上，每一步都寫出計算，也都能用程式驗算。
@@ -141,6 +143,14 @@ It needs only the standard library. It checks every identity above exhaustively 
 | [`verify.py`](verify.py) | 窮舉驗算 exhaustive checks |
 | [`CITATION.cff`](CITATION.cff) | 引用資訊 how to cite |
 | [`LICENSE`](LICENSE) | MIT |
+
+## 引用 · Cite
+
+> Chen, Chi-Tsung (2027). *六爻同構 Six Lines, One Structure* (1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25858543
+
+[10.5281/zenodo.25858542](https://doi.org/10.5281/zenodo.25858542) 永遠指向最新版，[10.5281/zenodo.25858543](https://doi.org/10.5281/zenodo.25858543) 固定是 1.0.0 版。
+
+The first DOI always resolves to the latest version; the second is fixed to version 1.0.0.
 
 ## 授權 · License
 

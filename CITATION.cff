@@ -10,6 +10,14 @@ authors:
   - family-names: Chen
     given-names: Chi-Tsung
     alias: buare
+doi: 10.5281/zenodo.25858542
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25858542
+    description: "所有版本，永遠指向最新版 All versions, resolves to the latest"
+  - type: doi
+    value: 10.5281/zenodo.25858543
+    description: "1.0.0 版 Version 1.0.0"
 keywords:
   - 易經
   - 六十四卦
