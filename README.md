@@ -146,6 +146,18 @@ The expansion gives the same answer. Replace x by x+y and y by x−y, then divid
 除以 8 divide by 8: (x²+y²)³
 ```
 
+這些式子是點名簿，只數各層有幾卦，不是拿來相乘的向量。正交要拿卦和卦去量：共同的陽爻有偶數個，就是正交。算術是模 2，所以一卦可以和自己正交：
+
+These expressions are head counts of each layer, not vectors to be multiplied. Orthogonality is tested hexagram against hexagram: an even number of shared yang lines. The arithmetic is modulo 2, so a hexagram can be orthogonal to itself:
+
+```text
+離 Lí 101101 · 坎 Kǎn 010010 = 0 ≡ 0 (mod 2)
+離 Lí 101101 · 離 Lí  101101 = 1+0+1+1+0+1 = 4 ≡ 0 (mod 2)
+```
+
+把 x、y 的指數對調則是陰陽全反，得到錯卦，不是對偶。
+Swapping the exponents of x and y flips every line; it gives the complementary hexagrams, not the dual.
+
 **自對偶與「應」 Self-duality and *yìng***
 
 八純卦初與四同、二與五同、三與上同，這三對正是易學所說的「應」。六爻兩兩配對共有 5×3×1 = 15 種，每一種給出一組自對偶的八個卦，此外再沒有別的自對偶組。八純卦是依「應」配對的那一組。

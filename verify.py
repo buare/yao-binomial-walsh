@@ -141,6 +141,11 @@ check("自對偶的卦組恰是六爻的 15 種配對", "self-dual sets are exac
       len(PAIRS) == 15 and {S for S in subs if dual(S) == S} == {paired(q) for q in PAIRS})
 check("八純卦＝依「應」配對（初四、二五、三上）", "pure hexagrams = the yìng pairing 1-4, 2-5, 3-6",
       frozenset(63 - c for c in PURE) == paired([(0, 3), (1, 4), (2, 5)]) and dual(paired([(0, 3), (1, 4), (2, 5)])) == paired([(0, 3), (1, 4), (2, 5)]))
+LOWER_KUN = frozenset(range(8))  # 下卦為坤 lower trigram Kūn
+check("八純卦兩兩正交，也和自己正交", "pure hexagrams share an even number of yang lines, each with itself too",
+      all(pop(9 * a & 9 * c) % 2 == 0 for a in range(8) for c in range(8)))
+check("對偶不是錯卦：對偶必含坤", "the dual is not the complement: a dual always contains Kūn",
+      all(0 in dual(S) for S in subs) and count(dual(LOWER_KUN)) == [1, 3, 3, 1, 0, 0, 0] != count(LOWER_KUN)[::-1])
 
 # 6 敵與應 Opposed and responding
 name = lambda h: ring[63 - h][0]

@@ -157,7 +157,13 @@ label{display:inline-flex;gap:8px;align-items:center}
 <h3><span lang="zh">不用逐卦去量，從展開式直接算出對偶</span><span lang="en">Get the dual straight from the expansion</span></h3>
 <p lang="zh">先數這一組裡陽爻數為 j 的卦有幾個，記作 A<sub>j</sub>。再把 x 換成 x＋y、y 換成 x−y，除以卦數，得到的係數就是對偶各層的卦數。這是 MacWilliams 恆等式，現代糾錯碼的基本工具。</p>
 <p lang="en">Count the hexagrams in the set with j yang lines and call it A<sub>j</sub>. Replace x by x+y and y by x−y, then divide by the size of the set. The coefficients count the dual, layer by layer. This is the MacWilliams identity, a basic tool of error-correcting codes.</p>
-<div class="calc m" id="mwf"></div><div class="scroll"><table id="mw"></table></div>
+<div class="calc" id="mwf"></div><div class="scroll"><table id="mw"></table></div>
+<h3><span lang="zh">兩條式子相同，怎麼會正交？</span><span lang="en">How can equal expressions be orthogonal?</span></h3>
+<p lang="zh">上面的式子是點名簿，只數各層有幾卦，不是拿來相乘的向量。正交要拿卦和卦去量：共同的陽爻有偶數個，就是正交。這裡是模 2 的算術，所以一卦可以和自己正交。</p>
+<p lang="en">The expressions above are head counts of each layer, not vectors to be multiplied. Orthogonality is tested hexagram against hexagram: an even number of shared yang lines means orthogonal. The arithmetic is modulo 2, so a hexagram can be orthogonal to itself.</p>
+<div class="calc m">離 Lí 101101 · 坎 Kǎn 010010 ＝ 0+0+0+0+0+0 ＝ 0 ≡ 0 (mod 2)<br>離 Lí 101101 · 離 Lí 101101 ＝ 1+0+1+1+0+1 ＝ 4 ≡ 0 (mod 2)</div>
+<p lang="zh">把 x、y 的指數對調是另一件事，那是陰陽全反，得到錯卦。對偶裡一定有坤（x⁶），因為坤沒有陽爻，和任何卦的共同陽爻都是 0。例如「下卦為坤」這一組，對偶仍是 x⁶＋3x⁵y＋3x⁴y²＋x³y³；對調指數得到 y⁶＋3xy⁵＋3x²y⁴＋x³y³，裡面沒有坤，所以不是對偶。</p>
+<p lang="en">Swapping the exponents of x and y is something else: it flips every line and gives the complementary hexagrams. A dual always contains Kūn (x⁶), because Kūn has no yang lines to share. For the set “Kūn below” the dual is again x⁶+3x⁵y+3x⁴y²+x³y³. The swapped form y⁶+3xy⁵+3x²y⁴+x³y³ has no Kūn, so it is not the dual.</p>
 <h3><span lang="zh">自對偶，就是把六爻兩兩配對</span><span lang="en">Self-dual means pairing up the six lines</span></h3>
 <p lang="zh">八純卦上下相同：初與四同、二與五同、三與上同。這三對，正是易學所說的「應」。六爻兩兩配對共有 5×3×1＝15 種配法，每一種配法都給出一組八個卦，每一組的對偶都是自己。除此以外，64 卦裡再沒有別的自對偶組。八純卦是其中依「應」配對的那一組。</p>
 <p lang="en">In the eight pure hexagrams both trigrams agree: line 1 matches 4, line 2 matches 5, line 3 matches 6. These are the pairs the Yijing tradition calls <i>yìng</i> (correspondence). Six lines can be paired in 5×3×1 = 15 ways. Each way gives a set of eight hexagrams that is its own dual, and there are no other self-dual sets among the 64. The pure hexagrams are the set that follows <i>yìng</i>.</p>
@@ -279,7 +285,7 @@ function dual(){
  const v=C.map(h=>W(p,h)),pl=v.filter(x=>x>0).length,inD=D.includes(p);
  $('ruler').innerHTML=(n<9?`<div id="pr">${C.map((h,i)=>`<button data-p="${p}" data-t="${h}" data-g="matrix">${N(h)}<span class="m">${bits(p).map((a,j)=>a*bits(h)[j]).join('+')}＝${pop(p&h)} → ${S(v[i])}1</span></button>`).join('')}</div>`:'')+LP(`尺：${nm(p)} W${sub(p)}。得 ＋1 的有 ${pl} 卦，得 −1 的有 ${n-pl} 卦，相加 ${pl} − ${n-pl} ＝ <b>${2*pl-n}</b>。`+(inD?`等於卦數，所以${nm(p)}在對偶裡。`:`正負抵消成 0，所以${nm(p)}不在對偶裡。`),`Ruler: ${py(p)} W${sub(p)}. It reads +1 on ${pl} and −1 on ${n-pl}; ${pl} − ${n-pl} = <b>${2*pl-n}</b>. `+(inD?`That equals the size of the set, so ${py(p)} is in the dual.`:`The signs cancel, so ${py(p)} is not in the dual.`));
  const a=seven.map(j=>C.filter(h=>pop(h)===j).length),pw=(q,e)=>e?`(${q})${e>1?SP[e]:''}`:'',row=j=>{let c=[1];for(let i=0;i<6;i++)c=times(c,i<j?-1:1);return c.map(z=>z*a[j])},use=seven.filter(j=>a[j]),sum=seven.map(m=>use.reduce((q,j)=>q+row(j)[m],0)),poly=c=>seven.filter(j=>c[j]).map(j=>(c[j]>1?c[j]:'')+mono(j)).join('＋');
- $('mwf').innerHTML=`C：${poly(a)}<br>C⊥：${poly(sum.map(z=>z/n))}`;
+ $('mwf').innerHTML=`${L('C 各層的卦數','Layer counts of C')} <span class="m">${poly(a)}</span><br>${L('C⊥ 各層的卦數','Layer counts of C⊥')} <span class="m">${poly(sum.map(z=>z/n))}</span>`;
  $('mw').innerHTML=`<tr><th>${L('代換後逐項展開','Substitute and expand')}${seven.map(j=>`<th class="m">${mono(j)}`).join('')}</tr>`+use.map(j=>`<tr><td class="m">${a[j]>1?a[j]:''}${pw('x+y',6-j)}${pw('x−y',j)}${row(j).map(z=>`<td class="m">${sg(z)}`).join('')}</tr>`).join('')+`<tr class="sum"><td>${L('相加','Sum')}${sum.map(z=>`<td class="m">${z}`).join('')}</tr><tr><td>${L(`除以 ${n}`,`Divide by ${n}`)}${sum.map(z=>`<td class="m">${z/n}`).join('')}</tr><tr><td>${L('實際去數 C⊥','Counted in C⊥')}${seven.map(j=>`<td class="m">${D.filter(h=>pop(h)===j).length}`).join('')}</tr>`}
 const pick=(h,go)=>{p=h;show();if(go&&go!=='stay')$(go).scrollIntoView()};
 function setLang(l){root.dataset.l=l;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));wave();try{localStorage.setItem('ybw-lang',l)}catch(e){}}
