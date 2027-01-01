@@ -17,6 +17,15 @@ The 64 hexagrams, the expansion of (x+y)⁶ and the 64×64 Walsh matrix are thre
 
 You can also download [`index.html`](index.html) and open it offline. It switches between side-by-side, Chinese and English.
 
+## 閱讀鏈 · Reading chain
+
+三個專案是同一條線，可以照順序讀，也可以從任何一篇進來。
+Three projects, one thread. Read them in order, or enter anywhere.
+
+1. **[六爻同構 Six Lines, One Structure](https://buare.github.io/yao-binomial-walsh/)**（你在這裡 you are here）（[GitHub](https://github.com/buare/yao-binomial-walsh)）<br>語言：六十四卦、(x+y)⁶、Walsh 矩陣，逐項對上<br>The language: 64 hexagrams, (x+y)⁶ and the Walsh matrix, matched term by term
+2. **[被遺忘的中國樸素古群論 Group Theory in the Song Dynasty](https://buare.github.io/Group-Theory-in-the-Song-Dynasty/)**（[GitHub](https://github.com/buare/Group-Theory-in-the-Song-Dynasty)）<br>原典：朱熹 1186 年的三十二圖，是一張完整的 64×64 群表<br>The source: Zhu Xi’s 32 charts of 1186, a complete 64×64 group table
+3. **[從二項式到週期表的電子 From binomials to the electrons of the periodic table](https://buare.github.io/binomial-yao-orbitals/)**（[GitHub](https://github.com/buare/binomial-yao-orbitals)）<br>物質：同一套展開，用來讀電子軌域、游離能與週期表<br>The matter: the same expansion read as orbitals, ionization energies and the periodic table
+
 ## 為什麼公開 · Why this is public
 
 不同的文明用不同的符號，思考過同樣的結構。卦爻用陰陽兩畫，代數用 x 與 y，Walsh 函數用 +1 與 −1。本專案把它們放在同一張桌上，逐項對照，每一步都可以驗算。我們不把古老的寫法當成落後，也不把現代的寫法當成高人一等。這是人類共有的思想，所以公開，人人可用。
