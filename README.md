@@ -201,6 +201,29 @@ Exponents are eigenvalues and coefficients are multiplicities. This is the parti
 電子軌域與週期表的應用，見姊妹專案 [`binomial-yao-orbitals`](https://github.com/buare/binomial-yao-orbitals)。
 For electron orbitals and the periodic table, see the companion project above.
 
+## 原圖出處 · Source of the chart
+
+本專案對照的圓圖與方圖，見朱熹《易學啟蒙》，題為「伏羲六十四卦圖」，傳統上歸於邵雍的先天學。「伏羲」是傳統的託名。
+
+The circle and square used here appear in Zhu Xi's *Yixue Qimeng* (Introduction to the Study of the Changes) under the title "Fuxi's Chart of the 64 Hexagrams". Tradition assigns them to Shao Yong's *xiantian* ("before Heaven") learning. The name Fuxi is a traditional attribution.
+
+圖的作者有不同說法：
+
+There are several views on who made the chart:
+
+- **邵雍 Shao Yong**：最通行，朱熹即持此說。 The most common view, held by Zhu Xi.
+- **陳摶 Chen Tuan**：朱震記載的傳承是陳摶、种放、穆修、李之才、邵雍，但沒有寫明圖的內容。 Zhu Zhen records a line of transmission from Chen Tuan through Chong Fang, Mu Xiu and Li Zhicai to Shao Yong, without describing the chart.
+- **朱熹定型 Given its form by Zhu Xi**：陳峴認為文獻無法確認圖出自邵雍或陳摶，應歸於朱熹（[論文](https://www.rujiazg.com/article/20008)）。 Chen Xian argues that the texts confirm neither Shao Yong nor Chen Tuan, and credits Zhu Xi.
+- **清初的質疑 Early Qing criticism**：胡渭《易圖明辨》把先天圖連到《參同契》與內丹，視為《易》外別傳（[論文摘要](https://www.airitilibrary.com/Article/Detail/10132422-201609-201702240016-201702240016-159-221)）。 Hu Wei traces it to the *Cantong qi* and inner alchemy, a tradition outside the *Changes* proper.
+
+排法所依的「一分為二，二分為四」以至六十四，見邵雍《觀物外篇》（[論文](https://www.rujiazg.com/article/22305)）；這就是 (x+y)ⁿ 每乘一次，項數加倍。
+
+The rule behind the order, one divides into two, two into four, and so on to sixty-four, is in Shao Yong's *Guanwu waipian*. It is the doubling of terms each time (x+y)ⁿ gains a factor.
+
+這張圖不是《周易本義》卷首的「卦變圖」，也不是《易學啟蒙·考變占》的三十二幅變占圖（[圖目考辨](http://www.guoxue.com/article/guoyu/007.htm)）。
+
+It is not the hexagram-change chart at the front of Zhu Xi's *Zhouyi Benyi*, nor the 32 divination charts in the last part of *Yixue Qimeng*.
+
 ## 驗算 · Verify
 
 ```bash
