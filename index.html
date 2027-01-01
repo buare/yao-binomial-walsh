@@ -57,7 +57,7 @@ nav a{color:#fff;text-decoration:none;flex:none;padding:8px;white-space:nowrap;l
 <style>
 #six{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}#six button{padding:6px 12px}#six small{display:block;font-size:14px;color:var(--mut)}#six i{font-style:normal;opacity:.35}#six u{text-decoration:none;font-weight:700;color:var(--rt);font-size:20px}
 #terms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#terms button{padding:4px 2px;line-height:1.35;font-size:15px}#terms small{display:block;font-size:13px;color:var(--mut)}
-#terms button.on,#like button.on{background:var(--red);color:#fff;border-color:var(--red)}#terms .on small{color:#fff}
+#terms button.on,#like button.on,#yd button.on{background:var(--red);color:#fff;border-color:var(--red)}#terms .on small{color:#fff}
 #like{display:grid;gap:8px}#like>div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:start}#like>div>b{padding-top:9px}#like p{display:flex;flex-wrap:wrap;gap:4px;margin:0;max-width:none}#like button{padding:2px 9px;font-size:15px}
 @media(max-width:700px){#terms{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
@@ -141,6 +141,7 @@ label{display:inline-flex;gap:8px;align-items:center}
 
 <style>
 #sets button{padding:4px 14px}#du{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);margin:18px 0}#du svg{width:100%;max-width:440px;display:block}#du g[data-p]{cursor:pointer}#du h3{margin-top:0}
+#yd{display:grid;gap:10px}#yd>div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:start}#yd p{display:flex;flex-wrap:wrap;gap:4px;margin:0;max-width:none}#yd button{padding:2px 9px;font-size:15px}#yd b{line-height:1.4}#yd b .m{color:var(--rt)}@media(max-width:600px){#yd>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 #mw{white-space:nowrap}#mw th,#mw td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}#mw th:first-child,#mw td:first-child{text-align:left}#mw th{color:var(--mut);font-size:14px}#mw tr.sum td{border-top:2px solid var(--ink);font-weight:700}
 #pr{display:flex;flex-wrap:wrap;gap:8px}#pr button{padding:6px 10px;line-height:1.5}#pr .m{display:block;font-size:13px}
 </style>
@@ -161,6 +162,13 @@ label{display:inline-flex;gap:8px;align-items:center}
 <p lang="zh">八純卦上下相同：初與四同、二與五同、三與上同。這三對，正是易學所說的「應」。六爻兩兩配對共有 5×3×1＝15 種配法，每一種配法都給出一組八個卦，每一組的對偶都是自己。除此以外，64 卦裡再沒有別的自對偶組。八純卦是其中依「應」配對的那一組。</p>
 <p lang="en">In the eight pure hexagrams both trigrams agree: line 1 matches 4, line 2 matches 5, line 3 matches 6. These are the pairs the Yijing tradition calls <i>yìng</i> (correspondence). Six lines can be paired in 5×3×1 = 15 ways. Each way gives a set of eight hexagrams that is its own dual, and there are no other self-dual sets among the 64. The pure hexagrams are the set that follows <i>yìng</i>.</p>
 <div class="calc m">(x²＋y²)³ ＝ x⁶＋3x⁴y²＋3x²y⁴＋y⁶<br>((x＋y)²＋(x−y)²)³ ÷ 8 ＝ (2x²＋2y²)³ ÷ 8 ＝ (x²＋y²)³</div>
+<h3><span lang="zh">敵與應：(x+y)² 拆成兩半</span><span lang="en">Opposed or responding: (x+y)² in two halves</span></h3>
+<p lang="zh">一對應位的爻只有四種情形。同性相斥，叫「敵應」：陰陰、陽陽。一陰一陽相求，叫「相應」：陰陽、陽陰。《艮·彖傳》說「上下敵應，不相與也」，說的就是三對都同性。</p>
+<p lang="en">A corresponding pair of lines has four cases. Two alike are opposed (<i>díyìng</i>): yin-yin, yang-yang. One yin and one yang respond to each other (<i>xiāngyìng</i>): yin-yang, yang-yin. The Tuan commentary on Gèn says that above and below are opposed and do not join; there all three pairs are alike.</p>
+<div class="calc m">(x＋y)² ＝ (x²＋y²) ＋ 2xy<br>(x＋y)⁶ ＝ [(x²＋y²) ＋ 2xy]³<br>＝ (x²＋y²)³ ＋ 3(x²＋y²)²(2xy) ＋ 3(x²＋y²)(2xy)² ＋ (2xy)³<br>x＝y＝1：64 ＝ 8 ＋ 24 ＋ 24 ＋ 8</div>
+<div id="yd"></div>
+<p lang="zh" style="margin-top:12px">八純卦三對全敵，泰否、咸恆、損益、既濟未濟三對全應。把八純卦逐卦加上否（000111），就是把上卦三爻全翻，敵全部變成應。例如離 101101 ⊕ 否 000111 ＝ 101010 既濟。</p>
+<p lang="en">The eight pure hexagrams have all three pairs opposed. Tài and Pǐ, Xián and Héng, Sǔn and Yì, Jìjì and Wèijì have all three responding. Adding Pǐ (000111) to a pure hexagram flips its whole upper trigram, which turns every opposed pair into a responding one. For example Lí 101101 ⊕ Pǐ 000111 = 101010 Jìjì.</p>
 <div class="row"><a class="go" href="#all"><span lang="zh">到 64 列總表</span><span lang="en">Go to the full table</span></a><a href="#fig"><span lang="zh">回到圖上</span><span lang="en">Back to the chart</span></a></div>
 </div></section>
 
@@ -238,7 +246,7 @@ function eigen(){
 function table(){
  $('tb').innerHTML=`<thead><tr><th>${L('方序','Square')}<th>${L('圓序','Circle')}<th>${L('文王序','King Wen')}<th>${L('卦','Hexagram')}<th>${L('展開項','Term')}<th>${L('合併後','Collected')}<th>${L('Walsh 函數','Walsh function')}<th>${L('矩陣列','Row')}<th>W(t)，t＝0…63</tr></thead><tbody>`+A.map(i=>srt?63-i:i).map(h=>`<tr data-r="${h}"><td>${h}<td>${63-h}<td>${kw(h)}<td><button data-p="${h}" data-g="fig">${N(h)}</button><td><button class="m" data-p="${h}" data-g="term">${word(h)}</button><td class="m">${mono(pop(h))}<td><button class="m" data-p="${h}" data-g="walsh">W${sub(h)}＝(−1)^(${expo(h)})</button><td><button data-p="${h}" data-g="matrix">${L(`第 ${h} 列`,'Row '+h)}</button><td class="m sg">${A.map(u=>(u&&!(u&7)?' ':'')+(W(h,u)<0?'−':'+')).join('')}</tr>`).join('')+'</tbody>';
  document.querySelectorAll('#tsort button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===srt));mark()}
-function mark(){document.querySelectorAll('#tb tr[data-r]').forEach(r=>r.className=+r.dataset.r===p?'on':'');document.querySelectorAll('#terms button,#like button').forEach(b=>b.className=+b.dataset.p===p?'on':'')}
+function mark(){document.querySelectorAll('#tb tr[data-r]').forEach(r=>r.className=+r.dataset.r===p?'on':'');document.querySelectorAll('#terms button,#like button,#yd button').forEach(b=>b.className=+b.dataset.p===p?'on':'')}
 function show(){
  const b=bits(p),n=pop(p),lo=T3[p>>3],up=T3[p&7],neg=A.filter(u=>W(p,u)<0).length;
  $('nname').innerHTML=N(p);map();
@@ -276,6 +284,7 @@ function dual(){
 const pick=(h,go)=>{p=h;show();if(go&&go!=='stay')$(go).scrollIntoView()};
 function setLang(l){root.dataset.l=l;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));wave();try{localStorage.setItem('ybw-lang',l)}catch(e){}}
 $('terms').innerHTML=A.map(h=>`<button data-p="${h}" data-g="walsh"><span class="m">${word(h)}</span><small>${h} ${N(h)}</small></button>`).join('');
+$('yd').innerHTML=[3,2,1,0].map(d=>{const g=A.filter(h=>3-pop((h>>3)^(h&7))===d);return `<div><b>${L(d===3?'三對全敵':d===0?'三對全應':`${d} 敵 ${3-d} 應`,d===3?'All opposed':d===0?'All responding':`${d} opposed, ${3-d} responding`)}<span class="m">${g.length}</span></b><p>${g.map(h=>`<button data-p="${h}" data-g="stay">${N(h)}</button>`).join('')}</p></div>`}).join('');
 $('like').innerHTML=seven.map(k=>{const g=A.filter(h=>pop(h)===k);return `<div><b class="m">${g.length>1?g.length:''}${mono(k)}</b><p>${g.map(h=>`<button data-p="${h}" data-g="walsh">${N(h)}</button>`).join('')}</p></div>`}).join('');
 $('rs').innerHTML=$('cs').innerHTML=A.map(h=>`<option value="${h}">${h} ${nv(h)}</option>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){if(b.dataset.t)t=+b.dataset.t;pick(+b.dataset.p,b.dataset.g||'term')}});

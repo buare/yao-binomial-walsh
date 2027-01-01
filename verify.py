@@ -141,4 +141,28 @@ check("自對偶的卦組恰是六爻的 15 種配對", "self-dual sets are exac
       len(PAIRS) == 15 and {S for S in subs if dual(S) == S} == {paired(q) for q in PAIRS})
 check("八純卦＝依「應」配對（初四、二五、三上）", "pure hexagrams = the yìng pairing 1-4, 2-5, 3-6",
       frozenset(63 - c for c in PURE) == paired([(0, 3), (1, 4), (2, 5)]) and dual(paired([(0, 3), (1, 4), (2, 5)])) == paired([(0, 3), (1, 4), (2, 5)]))
+
+# 6 敵與應 Opposed and responding
+name = lambda h: ring[63 - h][0]
+yd = [[h for h in B if 3 - pop((h >> 3) ^ (h & 7)) == d] for d in (3, 2, 1, 0)]
+check("全敵八純卦、全應泰否咸恆損益既濟未濟", "all opposed = pure; all responding = the eight named",
+      {name(h) for h in yd[0]} == set(UP) and {name(h) for h in yd[3]} == set("泰 否 咸 恆 損 益 既濟 未濟".split()))
+check("全敵 ⊕ 否 = 全應", "pure hexagrams plus Pǐ = all responding", {h ^ 0b000111 for h in yd[0]} == set(yd[3]))
+
+
+def product_poly(*factors):
+    out = [1]
+    for f in factors:
+        new = [0] * (len(out) + len(f) - 1)
+        for i, u in enumerate(out):
+            for j, v in enumerate(f):
+                new[i + j] += u * v
+        out = new
+    return out
+
+
+DI, YING = [1, 0, 1], [0, 2, 0]  # x²+y², 2xy
+check("(x+y)⁶ 依敵應展開：8+24+24+8", "(x+y)^6 split by opposed and responding pairs",
+      all(count(g) == [comb(3, k) * c for c in product_poly(*[DI] * (3 - k), *[YING] * k)] for k, g in enumerate(yd))
+      and [len(g) for g in yd] == [8, 24, 24, 8])
 print("\n全部成立 All checks passed.")

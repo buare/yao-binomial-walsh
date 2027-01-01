@@ -152,6 +152,28 @@ The expansion gives the same answer. Replace x by x+y and y by x−y, then divid
 
 In the pure hexagrams line 1 matches 4, line 2 matches 5 and line 3 matches 6, the pairs the Yijing tradition calls *yìng* (correspondence). Six lines can be paired in 5×3×1 = 15 ways. Each gives a self-dual set of eight, and there are no others. The pure hexagrams are the set that follows *yìng*.
 
+**敵與應 Opposed or responding**
+
+一對應位的爻，同性叫「敵應」，一陰一陽叫「相應」。《艮·彖傳》：「上下敵應，不相與也。」這兩種情形，正好把 (x+y)² 拆成兩半：
+
+A corresponding pair of two like lines is opposed (*díyìng*); one yin and one yang respond to each other (*xiāngyìng*). The two cases split (x+y)² in half:
+
+```text
+(x+y)² = (x²+y²) + 2xy
+       = 敵 opposed + 應 responding
+(x+y)⁶ = (x²+y²)³ + 3(x²+y²)²(2xy) + 3(x²+y²)(2xy)² + (2xy)³
+   64  =    8     +       24       +       24       +   8
+```
+
+| 三對應位 Three pairs | 卦 Hexagrams |
+| --- | --- |
+| 全敵 all opposed | 乾 坤 震 巽 坎 離 艮 兌（八純卦 the pure hexagrams） |
+| 全應 all responding | 泰 否 咸 恆 損 益 既濟 未濟 |
+
+八純卦逐卦加上否（000111），上卦三爻全翻，全敵就變成全應。例如離 101101 ⊕ 否 000111 = 101010 既濟。
+
+Adding Pǐ (000111) to a pure hexagram flips its upper trigram and turns all opposed into all responding. For example Lí 101101 ⊕ Pǐ 000111 = 101010 Jìjì.
+
 ## 通往物理 · A road to physics
 
 令 x = e^β、y = e^−β，展開式就一次列出全部特徵值與重數：
