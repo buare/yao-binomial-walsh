@@ -1,1 +1,147 @@
-# yao-binomial-walsh
+# 六爻同構 · Six Lines, One Structure
+
+**中國卦爻傳統與二項式、Walsh 函數的現代表達**
+**The Chinese hexagram tradition in the modern language of binomials and Walsh functions**
+
+作者 Author：Chi-Tsung Chen（buare）
+
+六十四卦、(x+y)⁶ 的展開式、64×64 的 Walsh 矩陣，是同一個結構的三種寫法。本專案把三者逐項對上，每一步都寫出計算，也都能用程式驗算。
+
+The 64 hexagrams, the expansion of (x+y)⁶ and the 64×64 Walsh matrix are three notations for one structure. This project matches them term by term, shows every calculation, and checks each one by program.
+
+**互動網頁 Interactive page：** <https://buare.github.io/yao-binomial-walsh/>
+
+也可以下載 [`index.html`](index.html)，用瀏覽器離線打開。可切換中英對照、中文、English。
+
+You can also download [`index.html`](index.html) and open it offline. It switches between side-by-side, Chinese and English.
+
+## 為什麼公開 · Why this is public
+
+不同的文明用不同的符號，思考過同樣的結構。卦爻用陰陽兩畫，代數用 x 與 y，Walsh 函數用 +1 與 −1。本專案把它們放在同一張桌上，逐項對照，每一步都可以驗算。我們不把古老的寫法當成落後，也不把現代的寫法當成高人一等。這是人類共有的思想，所以公開，人人可用。
+
+Different civilizations have thought about the same structures in different symbols. The hexagrams use broken and solid lines, algebra uses x and y, and Walsh functions use +1 and −1. This project sets them on one table and matches them term by term, with every step open to checking. We do not treat the older notation as backward, nor the modern one as superior. These ideas belong to everyone, so the work is public and free to use.
+
+## 約定 · Convention
+
+| 爻 Line | 字母 Letter | 位元 Bit | Walsh 因子 Factor |
+| --- | :---: | :---: | :---: |
+| 陰 yin ⚋ | x | 0 | (＋1, ＋1) |
+| 陽 yang ⚊ | y | 1 | (＋1, −1) |
+
+最左邊是初爻。方序 k 是六位二進位數，初爻的權重是 32，上爻是 1。這和 [`binomial-yao-orbitals`](https://github.com/buare/binomial-yao-orbitals) 的約定相同。
+
+The leftmost letter is the bottom line. The square position k is the six-bit number in which the bottom line weighs 32 and the top line 1. This is the convention used in [`binomial-yao-orbitals`](https://github.com/buare/binomial-yao-orbitals).
+
+## 一張表對完 · The whole correspondence
+
+| 卦爻 Hexagrams | 二項式 Binomial | Walsh |
+| --- | --- | --- |
+| 一爻 one line | 一個括號 one bracket (x+y) | 一個二階因子 one 2×2 factor |
+| 一卦 one hexagram | 不合併的一項 one uncollected term | 一個函數，矩陣的一列 one function, one matrix row |
+| 方圖，坤起 the square, from Kūn | (x+y)⁶ 的原序 in order | 列 0 到 63 rows 0 to 63 |
+| 圓圖，乾起 the circle, from Qián | (y+x)⁶ 的原序 in order | 列 63 到 0 rows 63 to 0 |
+| 下卦、上卦 lower and upper trigram | (x+y)³ · (x+y)³ | H₈ ⊗ H₈ |
+| 陽爻數 number of yang lines, k | 次方 exponents x⁶⁻ᵏyᵏ | 特徵值 eigenvalue 6 − 2k |
+| 六爻全變 all six lines flipped | x 與 y 對調 swap x and y | W 乘上 (−1)^|t|，|t| 是 t 的陽爻數 W times (−1)^|t|, where |t| counts yang lines in t |
+
+圓圖的讀法是：左半由乾到復，右半由姤到坤，兩半都從上往下。
+The circle is read from the top down on both halves: Qián to Fù on the left, then Gòu to Kūn on the right.
+
+## 走一遍：既濟 · One full example: Jìjì
+
+**1. 卦到項 From hexagram to term**
+
+既濟由初爻到上爻是陽陰陽陰陽陰。 Jìjì reads yang, yin, yang, yin, yang, yin from the bottom.
+
+```text
+yxyxyx = 101010
+k = 1×32 + 0×16 + 1×8 + 0×4 + 1×2 + 0×1
+  = 32 + 8 + 2
+  = 42
+圓序 circle position = 63 − 42 = 21
+合併後 collected: x³y³，同類 20 卦 shared by 20 hexagrams
+```
+
+**2. 項到函數 From term to function**
+
+```text
+y ⊗ x ⊗ y ⊗ x ⊗ y ⊗ x
+→ (＋,−)⊗(＋,＋)⊗(＋,−)⊗(＋,＋)⊗(＋,−)⊗(＋,＋)
+W₄₂(t) = (−1)^(t₁+t₃+t₅)
+```
+
+**3. 函數到矩陣的一格 From function to one matrix cell**
+
+代入未濟 t = 010101。 Put in Wèijì, t = 010101.
+
+```text
+t₁+t₃+t₅ = 0+0+0 = 0
+W₄₂(21) = (−1)⁰ = +1
+```
+
+**4. 特徵值 Eigenvalue**
+
+把未濟的六爻各翻一次，看函數值變不變。 Flip each line of Wèijì once and see whether the value changes.
+
+```text
+翻 flip    1    2    3    4    5    6
+字母 letter y    x    y    x    y    x
+新值 value −1   +1   −1   +1   −1   +1
+總和 sum = 0 = (3 − 3) × (+1)
+```
+
+x 有三個，y 有三個，特徵值是 3 − 3 = 0。 Three x's and three y's give the eigenvalue 3 − 3 = 0.
+
+## 為什麼是同一個結構 · Why it is one structure
+
+六爻逐爻相加，同則陰、異則陽，64 卦就成為群 (Z₂)⁶。Walsh 函數是這個群的特徵：
+
+Add hexagrams line by line, same giving yin and different giving yang, and the 64 form the group (Z₂)⁶. The Walsh functions are its characters:
+
+$$W_k(s\oplus t)=W_k(s)\,W_k(t),\qquad W_k(t)=(-1)^{k_1t_1+\cdots+k_6t_6}$$
+
+群一定，特徵表就跟著定，差別只在列與行怎麼排。方圖和圓圖是其中兩種排法。
+
+Fix the group and its character table is fixed; only the ordering of rows and columns is free. The square and the circle are two such orderings.
+
+符號會換，結構不換。《九章算術》的方程術用算籌做消元，和後來的高斯消去法是同一個算法，道理相同。
+
+Notation changes; structure does not. In the same way, the *fangcheng* procedure in the *Nine Chapters on the Mathematical Art* eliminates unknowns with counting rods, and it is the same algorithm later called Gaussian elimination.
+
+## 通往物理 · A road to physics
+
+令 x = e^β、y = e^−β，展開式就一次列出全部特徵值與重數：
+
+Put x = e^β and y = e^−β, and the expansion lists every eigenvalue with its multiplicity:
+
+$$(e^{\beta}+e^{-\beta})^6=e^{6\beta}+6e^{4\beta}+15e^{2\beta}+20+15e^{-2\beta}+6e^{-4\beta}+e^{-6\beta}$$
+
+指數是特徵值，係數是重數。這是六個獨立兩態系統的配分函數，一爻一個系統。各爻若互相影響，要另外加上成對的項，那時特徵值就不再只看陽爻數。
+
+Exponents are eigenvalues and coefficients are multiplicities. This is the partition function of six independent two-state systems, one per line. If the lines interact, pair terms have to be added, and the eigenvalue no longer depends on the number of yang lines alone.
+
+電子軌域與週期表的應用，見姊妹專案 [`binomial-yao-orbitals`](https://github.com/buare/binomial-yao-orbitals)。
+For electron orbitals and the periodic table, see the companion project above.
+
+## 驗算 · Verify
+
+```bash
+python verify.py
+```
+
+只用 Python 標準庫，把上面每一條等式在 64 卦上窮舉一遍，也核對網頁裡的卦名與文王序。
+
+It needs only the standard library. It checks every identity above exhaustively over the 64 hexagrams, and also checks the names and King Wen numbers used in the page.
+
+## 檔案 · Files
+
+| 檔案 File | 內容 Contents |
+| --- | --- |
+| [`index.html`](index.html) | 中英對照互動網頁 bilingual interactive page |
+| [`verify.py`](verify.py) | 窮舉驗算 exhaustive checks |
+| [`CITATION.cff`](CITATION.cff) | 引用資訊 how to cite |
+| [`LICENSE`](LICENSE) | MIT |
+
+## 授權 · License
+
+MIT © 2026 buare

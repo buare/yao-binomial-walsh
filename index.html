@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-l="both"><head><meta charset="utf-8">
+<title>六爻同構 Six Lines, One Structure</title>
+<meta name="claude:search" content="中英對照的互動網頁：伏羲六十四卦圓圖與方圖、(x+y)^6 不合併展開、64 個 Walsh 函數、64×64 Walsh 矩陣、特徵值。點一卦就逐段跳轉，可以翻爻，每步計算都寫出來。白底黑墨配硃紅。Bilingual Chinese and English interactive explorer linking I Ching hexagrams, the binomial expansion and the Walsh-Hadamard matrix.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131212);--ink:light-dark(#141212,#f2eeec);--mut:light-dark(#5d5654,#b3aaa7);--red:light-dark(#cf2b1f,#b8352a);--rt:light-dark(#b52016,#ff8a7c);--wash:light-dark(#fbe8e5,#2a1816);--line:light-dark(#d9d2d0,#413a38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",Georgia,serif;line-height:1.25;margin:0 0 14px}h1{font-size:clamp(34px,4.6vw,52px);font-weight:900}h2{font-size:clamp(26px,3.2vw,36px);font-weight:900}h3{font-size:20px;margin-top:30px}
+p{max-width:44em;margin:0 0 14px}.mu{color:var(--mut)}
+/* 語言：both 中英對照、zh 只有中文、en English only */
+[data-l=zh] [lang=en],[data-l=en] [lang=zh]{display:none!important}
+[data-l=both] span[lang=en]{display:block}[data-l=both] :is(h1,h2,h3) [lang=en]{font-size:.66em;font-weight:700;color:var(--mut);margin-top:4px}[data-l=both] p[lang=zh]{margin-bottom:4px}[data-l=both] p[lang=en]{color:var(--mut);font-size:15px}[data-l=both] :is(td,th,button,label,.go) span[lang=en]{font-size:13px;line-height:1.35}
+[data-l=both] h3 [lang=en]{font-size:16px}[data-l=both] #pcalc span[lang=en]{display:inline;margin:0 .5em}:is(#rowout,#nb,#cell) .m{white-space:nowrap}@media(max-width:600px){#rowout td,#rowout th{padding:5px 2px;font-size:14px}}
+section{padding:clamp(30px,5vw,64px) max(5vw,16px)}section>div{max-width:1200px;margin:auto}.wash{background:var(--wash)}
+.scroll{overflow-x:auto}.m{font-family:ui-monospace,Menlo,Consolas,monospace}
+button,select{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;cursor:pointer}select{font-size:16px;padding:0 10px;max-width:100%}
+button:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--rt);outline-offset:2px}a{color:var(--rt)}
+.go{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;padding:7px 18px;background:var(--red);color:#fff;text-decoration:none;border-radius:4px;font-weight:700;line-height:1.4}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;line-height:2;margin:0 0 14px}
+.neg{color:var(--rt);font-weight:700}[aria-pressed=true]{background:var(--ink)!important;color:var(--bg)!important}
+table{border-collapse:collapse}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:#141212;color:#fff;display:flex;gap:4px;align-items:center;padding:6px max(5vw,10px);overflow-x:auto}
+nav button{background:none;border-color:#6b6361;color:#fff;flex:none;min-width:44px;padding:0 10px}nav b{flex:none;font:700 19px/1.15 "Noto Serif TC",serif;min-width:4.4em;text-align:center}nav b span{font-size:14px}
+nav a{color:#fff;text-decoration:none;flex:none;padding:8px;white-space:nowrap;line-height:1.25}nav a:hover{text-decoration:underline}[data-l=both] nav span[lang=en]{font-size:13px;color:#cfc8c5}
+#lang{display:flex;flex:none;gap:4px;margin-left:auto}#lang [aria-pressed=true]{background:#fff!important;color:#141212!important}
+</style>
+<nav aria-label="導覽 Navigation"><button id="prev" aria-label="前一卦 Previous hexagram">‹</button><b id="nname"></b><button id="next" aria-label="後一卦 Next hexagram">›</button>
+<a href="#fig"><span lang="zh">圖</span><span lang="en">Chart</span></a><a href="#term"><span lang="zh">展開</span><span lang="en">(x+y)⁶</span></a><a href="#walsh"><span lang="zh">函數</span><span lang="en">Function</span></a><a href="#matrix"><span lang="zh">矩陣</span><span lang="en">Matrix</span></a><a href="#eigen"><span lang="zh">特徵值</span><span lang="en">Eigenvalue</span></a><a href="#all"><span lang="zh">總表</span><span lang="en">Table</span></a>
+<div id="lang" role="group" aria-label="語言 Language"><button data-l="both">中英</button><button data-l="zh">中</button><button data-l="en">EN</button></div></nav>
+
+<style>
+#fig>div{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+#map{width:100%;display:block;max-height:88vh}#map g[data-p]{cursor:pointer}#map text{font-family:"Noto Serif TC",serif;font-weight:700;fill:var(--ink);text-anchor:middle}
+#map g[data-p]:hover .bx{stroke:var(--ink);stroke-width:2}
+.big{display:flex;gap:20px;align-items:center;margin:18px 0}.big svg{width:84px;flex:none}.big strong{font:900 38px/1.1 "Noto Serif TC",serif;display:block}
+@media(max-width:820px){#fig>div{grid-template-columns:minmax(0,1fr)}#fig .tx{order:-1}}
+</style>
+<section id="fig"><div>
+<svg id="map" viewBox="0 0 1000 1000" role="group" aria-label="伏羲六十四卦圓圖與方圖 Fuxi circle and square of the 64 hexagrams"></svg>
+<div class="tx"><h1><span lang="zh">六爻同構</span><span lang="en">Six Lines, One Structure</span></h1>
+<p lang="zh">方圖從坤讀起，就是 (x+y)⁶ 不合併展開的 64 項；圓圖從乾讀起，是同一串倒著念。點任何一卦，就跳到它的那一項。</p>
+<p lang="en">Read from Kūn, the square lists the 64 terms of (x+y)⁶ before like terms are collected. Read from Qián, the circle is the same list backwards. Click any hexagram to jump to its term.</p>
+<div class="big" id="card"></div><div id="paint"></div>
+<div class="row"><a class="go" href="#term"><span lang="zh">看它是展開式的哪一項</span><span lang="en">Find its term</span></a></div>
+<p lang="zh" class="mu">約定：x＝0＝陰，y＝1＝陽，由初爻寫到上爻。</p><p lang="en" class="mu">Convention: x = 0 = yin (broken), y = 1 = yang (solid), written from the bottom line up.</p></div>
+</div></section>
+
+<style>
+#six{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}#six button{padding:6px 12px}#six small{display:block;font-size:14px;color:var(--mut)}#six i{font-style:normal;opacity:.35}#six u{text-decoration:none;font-weight:700;color:var(--rt);font-size:20px}
+#terms{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}#terms button{padding:4px 2px;line-height:1.35;font-size:15px}#terms small{display:block;font-size:13px;color:var(--mut)}
+#terms button.on,#like button.on{background:var(--red);color:#fff;border-color:var(--red)}#terms .on small{color:#fff}
+#like{display:grid;gap:8px}#like>div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;align-items:start}#like>div>b{padding-top:9px}#like p{display:flex;flex-wrap:wrap;gap:4px;margin:0;max-width:none}#like button{padding:2px 9px;font-size:15px}
+@media(max-width:700px){#terms{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section id="term" class="wash"><div>
+<h2><span lang="zh">(x+y)⁶：每爻選一個字</span><span lang="en">(x+y)⁶: one letter per line</span></h2>
+<p lang="zh">六個括號相乘，每個括號只能拿 x 或 y。六次選擇寫成六個字，就是一卦。點一個括號，就翻那一爻。</p>
+<p lang="en">Multiply six brackets and take either x or y from each. Six choices make six letters, and that is one hexagram. Click a bracket to flip that line.</p>
+<div id="six"></div><div class="calc m" id="pcalc"></div>
+<div class="row"><a class="go" href="#walsh"><span lang="zh">把這一項變成 Walsh 函數</span><span lang="en">Turn it into a Walsh function</span></a><a href="#fig"><span lang="zh">回到圖上</span><span lang="en">Back to the chart</span></a></div>
+<h3><span lang="zh">64 項，照展開的次序</span><span lang="en">The 64 terms in order of expansion</span></h3>
+<p lang="zh">由左到右、由上到下，正好是方圖的 8×8：同一橫列下卦相同，同一直行上卦相同。數字是方序號，從 0 起。</p>
+<p lang="en">Left to right, top to bottom, this is the 8×8 square: each row shares its lower trigram, each column its upper trigram. Numbers are square positions, starting at 0.</p>
+<div id="terms"></div>
+<h3><span lang="zh">合併同類項：1、6、15、20、15、6、1</span><span lang="en">Collect like terms: 1, 6, 15, 20, 15, 6, 1</span></h3>
+<p lang="zh">y 的個數就是陽爻的個數。同一排合併後是同一個單項式，卦數就是係數。</p>
+<p lang="en">The number of y’s is the number of yang lines. Each row below collapses to one monomial, and the number of hexagrams is its coefficient.</p>
+<div id="like"></div>
+</div></section>
+
+<style>
+.st{display:grid;grid-template-columns:13em minmax(0,1fr);gap:4px 14px;align-items:center;margin-bottom:10px;line-height:1.45}.st>div{display:flex;height:30px;border:1px solid var(--ink)}.st i{flex:1;font-style:normal;text-align:center;font-size:15px;line-height:28px;background:var(--bg)}.st i.n{background:var(--red);color:#fff}[data-l=both] .st span[lang=en]{font-size:14px;color:var(--mut)}
+#wave{width:100%;height:170px;display:block}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="walsh"><div>
+<h2 id="wt"></h2>
+<p lang="zh">把字母換成一對數：x 換成 (＋1, ＋1)，y 換成 (＋1, −1)。六對數依原來的次序做張量積，得到 64 個 ±1，就是一個 Walsh 函數。</p>
+<p lang="en">Replace each letter by a pair: x becomes (+1, +1), y becomes (+1, −1). The tensor product of the six pairs, in the same order, gives 64 values of ±1. That is one Walsh function.</p>
+<div class="calc m" id="wcalc"></div>
+<h3><span lang="zh">一爻一爻乘出來</span><span lang="en">Built line by line</span></h3>
+<p lang="zh">從上爻做到初爻，每步長度加倍。遇到 x，把前面那串照抄一次；遇到 y，抄的那份變號。白是 ＋1，紅是 −1。</p>
+<p lang="en">Work from the top line down; the length doubles each time. For x, copy the string. For y, copy it with its signs flipped. White is +1, red is −1.</p>
+<div id="steps"></div>
+<h3><span lang="zh">波形</span><span lang="en">Waveform</span></h3>
+<div><svg id="wave" role="img" aria-label="Walsh 函數波形 Walsh function waveform"></svg></div><div id="wnote"></div>
+<div class="row"><a class="go" href="#matrix"><span lang="zh">看它在矩陣的哪一列</span><span lang="en">Find its matrix row</span></a><a href="#fig"><span lang="zh">看它塗在圖上</span><span lang="en">See it painted on the chart</span></a></div>
+</div></section>
+
+<style>
+#mg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+#mx{width:100%;display:block;border:2px solid var(--ink);cursor:crosshair;background:var(--bg)}#ord button,#tsort button{padding:4px 14px}
+:is(#mg,#rowout,#eg) table{width:100%}:is(#mg,#rowout,#eg) :is(td,th){border-bottom:1px solid var(--line);padding:5px 6px;text-align:center;font-weight:400}:is(#mg,#rowout,#eg) th{color:var(--mut);font-size:14px}
+label{display:inline-flex;gap:8px;align-items:center}
+@media(max-width:820px){#mg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="matrix" class="wash"><div>
+<h2 id="mt"></h2>
+<p lang="zh">64 個函數一列一列疊起來，就是 64×64 的 Walsh 矩陣。列是一卦（函數），行也是一卦（代入的位置）。點任一格，看那一格怎麼算。</p>
+<p lang="en">Stack the 64 functions row by row and you have the 64×64 Walsh matrix. Each row is a hexagram (the function) and so is each column (the input). Click a cell to see how it is computed.</p>
+<div class="row" id="ord" role="group" aria-label="矩陣排列次序 Matrix order"><button data-o="0"><span lang="zh">方圖次序（坤→乾）</span><span lang="en">Square order (Kūn→Qián)</span></button><button data-o="1"><span lang="zh">圓圖次序（乾→坤）</span><span lang="en">Circle order (Qián→Kūn)</span></button><button data-o="2"><span lang="zh">依變號次數</span><span lang="en">By sign changes</span></button></div>
+<div id="mg"><div><svg id="mx" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="64×64 Walsh 矩陣，紅格是 −1；Walsh matrix, red cells are −1"></svg><div class="mu" id="onote" style="margin-top:10px"></div></div>
+<div><div class="row" style="margin-top:0"><label><span><span lang="zh">列</span><span lang="en">Row</span></span><select id="rs"></select></label><label><span><span lang="zh">行</span><span lang="en">Column</span></span><select id="cs"></select></label></div>
+<table id="cell"></table><div id="cres" style="margin-top:12px"></div>
+<h3><span lang="zh">兩列相乘再相加</span><span lang="en">Multiply two rows and add</span></h3><div id="orth"></div></div></div>
+<h3 id="rh"></h3><p lang="zh">橫列是代入卦的下卦，直行是上卦，和方圖同位。</p><p lang="en">Rows are the input’s lower trigram, columns its upper trigram, placed as in the square.</p>
+<div class="scroll" id="rowout"></div>
+<h3><span lang="zh">矩陣怎麼長出來</span><span lang="en">How the matrix grows</span></h3>
+<div class="calc m">(x+y) → H₂ ＝ [ ＋ ＋ ; ＋ − ]<br>(x+y)² → H₄ ＝ H₂⊗H₂ ＝ [ H₂ H₂ ; H₂ −H₂ ]<br>(x+y)³ → H₈ ＝ [ H₄ H₄ ; H₄ −H₄ ]<br>(x+y)⁶ → H₆₄ ＝ H₈⊗H₈<br>H₆₄ × H₆₄ ＝ 64 I，H₆₄⁻¹ ＝ H₆₄ ÷ 64</div>
+<p lang="zh">H₈ 是八卦的表，H₆₄ 就是下卦的表 ⊗ 上卦的表。</p><p lang="en">H₈ is the table of the eight trigrams, so H₆₄ is the lower-trigram table ⊗ the upper-trigram table.</p>
+<div class="row"><a class="go" href="#eigen"><span lang="zh">算這一列的特徵值</span><span lang="en">Work out its eigenvalue</span></a><a href="#fig"><span lang="zh">回到圖上</span><span lang="en">Back to the chart</span></a></div>
+</div></section>
+
+<style>
+#eg,#see{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 48px}#eg tr.on{background:var(--red);color:#fff}#eg tr.on .neg{color:#fff}#nres{margin-top:12px}#see h3{margin-top:18px}
+@media(max-width:820px){#eg,#see{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="eigen"><div>
+<h2 id="et"></h2>
+<p lang="zh">站在一卦上，把六爻各翻一次，會走到六個鄰居。Walsh 函數在六個鄰居的值加起來，恰好是原值乘上一個固定的數，這就是特徵值。它從展開式的那一項直接讀得出來：x 的個數減 y 的個數。</p>
+<p lang="en">Stand on a hexagram and flip each line once to reach six neighbours. The Walsh function summed over those neighbours equals its original value times a fixed number, the eigenvalue. You can read it straight off the term: the number of x’s minus the number of y’s.</p>
+<div id="eg"><div><h3><span lang="zh">翻六次，實際加一遍</span><span lang="en">Flip six times and add</span></h3><div id="ein"></div><table id="nb"></table><div id="nres"></div></div>
+<div><h3><span lang="zh">七層，七個特徵值</span><span lang="en">Seven layers, seven eigenvalues</span></h3><table id="lv"></table>
+<p lang="zh" style="margin-top:12px">令 x＝e<sup>β</sup>、y＝e<sup>−β</sup>，x<sup>6−k</sup>y<sup>k</sup> 就變成 e<sup>(6−2k)β</sup>。整條展開式一次寫出全部特徵值和重數：</p>
+<p lang="en">Put x = e<sup>β</sup> and y = e<sup>−β</sup>. Then x<sup>6−k</sup>y<sup>k</sup> becomes e<sup>(6−2k)β</sup>, and the expansion lists every eigenvalue with its multiplicity:</p>
+<div class="calc m">(e^β＋e^−β)⁶<br>＝ e^6β＋6e^4β＋15e^2β＋20<br>　＋15e^−2β＋6e^−4β＋e^−6β</div>
+<p lang="zh">這就是六個互不干擾的兩態系統的配分函數，一爻一個系統。各爻若互相影響，就要另外加上成對的項。</p>
+<p lang="en">This is the partition function of six independent two-state systems, one per line. If the lines interact, pair terms have to be added.</p></div></div>
+<h3><span lang="zh">把這一列按陽爻數分層相加</span><span lang="en">Sum the row layer by layer</span></h3><div class="calc m" id="kr"></div>
+<div class="row"><a class="go" href="#all"><span lang="zh">到 64 列總表</span><span lang="en">Go to the full table</span></a><a href="#fig"><span lang="zh">回到圖上</span><span lang="en">Back to the chart</span></a></div>
+</div></section>
+
+<section class="wash"><div><h2><span lang="zh">同一個群，三種寫法</span><span lang="en">One group, three notations</span></h2>
+<p lang="zh">六爻逐爻相加（同則陰、異則陽），64 卦就成為群 (Z₂)⁶。卦圖用爻寫它，(x+y)⁶ 用字母寫它，Walsh 矩陣用 ±1 寫它的特徵表。群一定，特徵表就跟著定。</p>
+<p lang="en">Add hexagrams line by line (same gives yin, different gives yang) and the 64 form the group (Z₂)⁶. The chart writes it in lines, (x+y)⁶ writes it in letters, and the Walsh matrix writes its character table in ±1. Fix the group and the character table is fixed with it.</p>
+<div class="calc m">W_k(s⊕t) ＝ W_k(s) · W_k(t)<br>泰 Tài 111000 ⊕ 既濟 Jìjì 101010 ＝ 010010 坎 Kǎn<br>k ＝ 乾 Qián 111111：(−1)³ × (−1)³ ＝ (−1)² ＝ ＋1</div>
+<p lang="zh">符號會換，結構不換。《九章算術》的方程術用算籌做消元，和後來的高斯消去法是同一個算法，道理相同。</p>
+<p lang="en">Notation changes; structure does not. In the same way, the fangcheng procedure in the Nine Chapters on the Mathematical Art eliminates unknowns with counting rods, and it is the same algorithm later called Gaussian elimination.</p>
+<div id="see">
+<div><h3><span lang="zh">圓圖是 (y+x)⁶</span><span lang="en">The circle is (y+x)⁶</span></h3><p lang="zh">方圖每爻先陰後陽，圓圖先陽後陰。對調括號裡的兩個字，方圖就變成圓圖的讀法，兩個序號相加永遠是 63。</p><p lang="en">The square takes yin first on every line, the circle yang first. Swap the two letters in the bracket and one reading becomes the other; the two positions always add to 63.</p></div>
+<div><h3><span lang="zh">圓上正對面，六爻全變</span><span lang="en">Opposite means all six flipped</span></h3><p lang="zh">乾對坤、夬對剝、既濟對未濟。用第 k 個 Walsh 函數塗圓圖，k 有偶數個陽爻時對面同色，奇數個時反色。</p><p lang="en">Qián faces Kūn, Guài faces Bō, Jìjì faces Wèijì. Paint the circle with the k-th Walsh function: opposite cells match when k has an even number of yang lines and differ when it is odd.</p></div>
+<div><h3><span lang="zh">方圖把函數拆成上下兩卦</span><span lang="en">The square splits into trigrams</span></h3><p lang="zh">方圖每一格的正負號＝下卦的號×上卦的號。64 個圖案全由那張 8×8 的三爻 Walsh 表疊兩次而成。</p><p lang="en">Each sign in the square is the lower trigram’s sign times the upper trigram’s. All 64 patterns come from using the 8×8 trigram Walsh table twice.</p></div>
+<div><h3><span lang="zh">乾那一列，是陽爻數的奇偶</span><span lang="en">Qián’s row is parity</span></h3><p lang="zh">乾＝yyyyyy，代入任何一卦都得 (−1)<sup>陽爻數</sup>。坤＝xxxxxx 從不變號，整列都是 ＋1。</p><p lang="en">Qián = yyyyyy returns (−1) to the number of yang lines. Kūn = xxxxxx never changes sign, so its row is all +1.</p></div>
+</div></div></section>
+
+<style>
+#tb{white-space:nowrap}#tb th{text-align:left;font-size:14px;color:var(--mut);font-weight:400}#tb th,#tb td{padding:2px 10px 2px 0;border-bottom:1px solid var(--line)}
+#tb button{border:0;background:none;padding:0 4px;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}#tb button:hover{text-decoration-color:var(--rt)}#tb tr.on{background:var(--wash);box-shadow:inset 0 0 0 2px var(--rt)}#tb .sg{font-size:13px}
+</style>
+<section id="all"><div><h2><span lang="zh">六十四列總表</span><span lang="en">All 64 rows</span></h2>
+<p lang="zh">卦名、展開項、函數、矩陣列都可以點，各自跳到那一段。最右邊 64 個正負號照方序排，64 列合起來就是完整的矩陣。文王序是通行本《周易》的卦序。</p>
+<p lang="en">Click a name, term, function or row to jump to that section. The 64 signs on the right follow the square order, so the 64 rows together are the whole matrix. King Wen numbers give the order of the received Zhouyi.</p>
+<div class="row" id="tsort" role="group" aria-label="總表次序 Table order"><button data-s="0"><span lang="zh">方圖：坤、剝、比…</span><span lang="en">Square: Kūn, Bō, Bǐ…</span></button><button data-s="1"><span lang="zh">圓圖：乾、夬、大有…</span><span lang="en">Circle: Qián, Guài, Dàyǒu…</span></button></div>
+<div class="scroll"><table id="tb"></table></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),A=[...Array(64).keys()],seven=[0,1,2,3,4,5,6],root=document.documentElement;
+// 圓序：乾 → 復、姤 → 坤。名稱|拼音|文王序  Circle order: name | pinyin | King Wen number
+const ring='乾|Qián|1 夬|Guài|43 大有|Dàyǒu|14 大壯|Dàzhuàng|34 小畜|Xiǎoxù|9 需|Xū|5 大畜|Dàxù|26 泰|Tài|11 履|Lǚ|10 兌|Duì|58 睽|Kuí|38 歸妹|Guīmèi|54 中孚|Zhōngfú|61 節|Jié|60 損|Sǔn|41 臨|Lín|19 同人|Tóngrén|13 革|Gé|49 離|Lí|30 豐|Fēng|55 家人|Jiārén|37 既濟|Jìjì|63 賁|Bì|22 明夷|Míngyí|36 无妄|Wúwàng|25 隨|Suí|17 噬嗑|Shìhé|21 震|Zhèn|51 益|Yì|42 屯|Zhūn|3 頤|Yí|27 復|Fù|24 姤|Gòu|44 大過|Dàguò|28 鼎|Dǐng|50 恆|Héng|32 巽|Xùn|57 井|Jǐng|48 蠱|Gǔ|18 升|Shēng|46 訟|Sòng|6 困|Kùn|47 未濟|Wèijì|64 解|Xiè|40 渙|Huàn|59 坎|Kǎn|29 蒙|Méng|4 師|Shī|7 遯|Dùn|33 咸|Xián|31 旅|Lǚ|56 小過|Xiǎoguò|62 漸|Jiàn|53 蹇|Jiǎn|39 艮|Gèn|52 謙|Qiān|15 否|Pǐ|12 萃|Cuì|45 晉|Jìn|35 豫|Yù|16 觀|Guān|20 比|Bǐ|8 剝|Bō|23 坤|Kūn|2'.split(' ').map(s=>s.split('|'));
+const nm=p=>ring[63-p][0],py=p=>ring[63-p][1],kw=p=>ring[63-p][2];
+const T3=[['坤','Kūn'],['艮','Gèn'],['坎','Kǎn'],['巽','Xùn'],['震','Zhèn'],['離','Lí'],['兌','Duì'],['乾','Qián']],YZ=['初爻','二爻','三爻','四爻','五爻','上爻'],SB='₀₁₂₃₄₅₆₇₈₉',SP='⁰¹²³⁴⁵⁶',w6=[32,16,8,4,2,1];
+const L=(z,e)=>`<span lang="zh">${z}</span><span lang="en">${e}</span>`,LP=(z,e)=>`<p lang="zh">${z}</p><p lang="en">${e}</p>`,N=p=>L(nm(p),py(p)),YL=i=>L(YZ[i],'Line '+(i+1)),nv=p=>nm(p)+' '+py(p);
+const sub=n=>String(n).replace(/\d/g,d=>SB[d]),bits=p=>w6.map(w=>p&w?1:0),word=p=>bits(p).map(b=>b?'y':'x').join('');
+const pop=p=>bits(p).reduce((a,b)=>a+b,0),W=(p,t)=>pop(p&t)%2?-1:1,S=v=>v<0?'<span class="neg">−</span>':'＋',sg=v=>v>0?'＋'+v:v<0?'<span class="neg">−'+-v+'</span>':'0',seqn=p=>A.slice(1).filter(t=>W(p,t)!==W(p,t-1)).length;
+const mono=k=>k===0?'x⁶':k===6?'y⁶':'x'+(k===5?'':SP[6-k])+'y'+(k===1?'':SP[k]),C6=[1,6,15,20,15,6,1];
+const expo=p=>bits(p).map((b,i)=>b?'t'+SB[i+1]:'').filter(Boolean).join('+')||'0';
+let p=42,t=21,ord=0,srt=0;
+const hexa=(h,x,y,w,ht,col='var(--ink)')=>{const s=ht/6,b=s*.56;let o='';bits(h).forEach((v,i)=>{const yy=y+(5-i)*s+(s-b)/2;o+=v?`<rect x="${x}" y="${yy}" width="${w}" height="${b}" fill="${col}"/>`:`<rect x="${x}" y="${yy}" width="${w*.42}" height="${b}" fill="${col}"/><rect x="${x+w*.58}" y="${yy}" width="${w*.42}" height="${b}" fill="${col}"/>`});return o};
+function map(){
+ const cell=(h,x,y,w,ht,pad)=>{const n=W(p,h)<0;return `<rect class="bx" x="${x}" y="${y}" width="${w}" height="${ht}" fill="${n?'var(--red)':'var(--bg)'}" stroke="var(--line)"/>`+hexa(h,x+pad,y+pad,w-2*pad,ht-2*pad,n?'#fff':'var(--ink)')+(h===p?`<rect x="${x-2}" y="${y-2}" width="${w+4}" height="${ht+4}" fill="none" stroke="var(--ink)" stroke-width="6"/>`:'')};
+ const tag=h=>`data-p="${h}" tabindex="0" role="button" aria-label="${nv(h)}"><title>${nv(h)}　${word(h)}　W${h}</title>`;
+ let o='',last='';
+ ring.forEach(([n],c)=>{const h=63-c,a=(c<32?-(c+.5):(c-31.5))*5.625,f=n.length>1?21:27,g=`<g ${tag(h)}<g transform="rotate(${a} 500 500)">${[...n].map((z,i)=>`<text x="500" y="${n.length>1?34+i*22:50}" font-size="${f}">${z}</text>`).join('')}${cell(h,483,70,34,82,4)}</g></g>`;h===p?last+=g:o+=g});
+ A.forEach(h=>{const g=`<g ${tag(h)}${cell(h,268+(h&7)*58,268+(h>>3)*58,54,54,7)}</g>`;h===p?last+=g:o+=g});
+ $('map').innerHTML=o+last}
+function matrix(){
+ const R=ord===0?A:ord===1?A.map(i=>63-i):[...A].sort((a,b)=>seqn(a)-seqn(b)),C=ord===1?R:A;let d='';
+ R.forEach((r,i)=>C.forEach((c,j)=>{if(W(r,c)<0)d+=`M${j} ${i}h1v1h-1z`}));matrix.R=R;matrix.C=C;
+ $('mx').innerHTML=`<path d="${d}" fill="var(--red)"/><g fill="none" stroke="var(--ink)" stroke-width=".5" shape-rendering="auto"><rect x="0" y="${R.indexOf(p)}" width="64" height="1"/><rect x="${C.indexOf(t)}" y="0" width="1" height="64"/></g>`;
+ const k=seqn(p);$('onote').innerHTML=[LP('列、行都照方圖：坤在左上角，乾在右下角。黑框是目前的列與行。','Rows and columns follow the square: Kūn at top left, Qián at bottom right. Black frames mark the current row and column.'),LP('列、行都照圓圖：乾在左上角。和方序是同一個矩陣，上下、左右各翻一次。','Rows and columns follow the circle: Qián at top left. It is the same matrix, flipped both ways.'),LP(`列依變號次數 0 到 63 排，行仍照方序。${nm(p)}變號 ${k} 次。`,`Rows run from 0 to 63 sign changes; columns keep the square order. ${py(p)} changes sign ${k} times.`)][ord];
+ document.querySelectorAll('#ord button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o===ord))}
+function cellv(){
+ const a=bits(p),b=bits(t),n=pop(p&t),same=A.filter(u=>W(p,u)===W(t,u)).length;
+ $('cell').innerHTML=`<tr><th>${L('爻','Line')}<th>${L('列 '+nm(p),'Row '+py(p))}<th>${L('行 '+nm(t),'Col. '+py(t))}<th>${L('相乘','Product')}<th>${L('因子','Factor')}</tr>`+YZ.map((_,i)=>`<tr><td>${YL(i)}<td class="m">${a[i]}<td class="m">${b[i]}<td class="m">${a[i]}×${b[i]}＝${a[i]*b[i]}<td class="m">${S(a[i]*b[i]?-1:1)}1</tr>`).join('');
+ $('cres').innerHTML=LP(`兩卦同為陽的爻有 ${n} 個：`,`Lines where both are yang: ${n}`)+`<p><b class="m">${a.map((v,i)=>v*b[i]).join('+')} ＝ ${n}<br>W${sub(p)}(${t}) ＝ (−1)${SP[n]} ＝ ${S(W(p,t))}1</b></p>`;
+ $('orth').innerHTML=p===t?LP(`${nm(p)}列和自己相乘，64 格都是 ＋1，相加是 <b>64</b>。`,`${py(p)} times itself gives +1 in all 64 cells, so the sum is <b>64</b>.`):LP(`${nm(p)}列 × ${nm(t)}列：同號 ${same} 格，異號 ${64-same} 格，${same} − ${64-same} ＝ <b>${2*same-64}</b>。不同的兩列互相垂直。`,`${py(p)} × ${py(t)}: signs agree in ${same} cells and differ in ${64-same}; ${same} − ${64-same} = <b>${2*same-64}</b>. Different rows are orthogonal.`);
+ $('rs').value=p;$('cs').value=t}
+function steps(){
+ const b=bits(p);let v=[1],o='';
+ for(let i=5;i>=0;i--){v=v.concat(b[i]?v.map(x=>-x):v);const s=`${v.length/2}×2＝${v.length}`;o+=`<div class="st"><span>${L(`${YZ[i]}是 ${b[i]?'y：抄並變號':'x：照抄'}，${s}`,`Line ${i+1} is ${b[i]?'y: copy, flip':'x: copy'}, ${s}`)}</span><div>${v.map(x=>`<i class="${x<0?'n':''}">${v.length<17?(x<0?'−':'＋'):''}</i>`).join('')}</div></div>`}
+ $('steps').innerHTML=o}
+function wave(){const s=$('wave'),w=s.clientWidth;if(!w)return;const u=(w-34)/64,en=root.dataset.l==='en';let d='';A.forEach(i=>{const y=W(p,i)>0?28:112;d+=(i?'L':'M')+(32+i*u)+' '+y+'L'+(32+(i+1)*u)+' '+y});
+ s.innerHTML=`<path d="M32 70H${w-2}" stroke="var(--line)"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="3"/><g fill="var(--ink)" font-size="14"><text x="0" y="33">＋1</text><text x="0" y="117">−1</text>${[0,8,16,24,32,40,48,56].map(i=>`<text x="${32+i*u}" y="145">${i}</text><text x="${32+i*u}" y="163">${en?(w<460?'':py(i)):nm(i).slice(0,w<460?1:2)}</text>`).join('')}</g>`}
+function eigen(){
+ const k=pop(p),l=6-2*k,v=w6.map(m=>W(p,t^m)),sum=v.reduce((a,b)=>a+b,0),ls=String(l).replace('-','−');
+ $('et').innerHTML=L(`${nm(p)}的特徵值：${6-k} − ${k} ＝ ${ls}`,`Eigenvalue of ${py(p)}: ${6-k} − ${k} = ${ls}`);
+ $('ein').innerHTML=LP(`站在${nm(t)}（${bits(t).join('')}），W${sub(p)} 的原值是 ${S(W(p,t))}1。`,`Standing on ${py(t)} (${bits(t).join('')}), W${sub(p)} is ${S(W(p,t))}1.`);
+ $('nb').innerHTML=`<tr><th>${L('翻哪一爻','Flip')}<th>${L('走到','Arrive at')}<th>${L('函數卦此爻','Letter')}<th>${L('變號嗎','Sign')}<th>${L('新值','Value')}</tr>`+w6.map((m,i)=>`<tr><td>${YL(i)}<td>${N(t^m)}<td class="m">${p&m?'y':'x'}<td>${p&m?L('變','flips'):L('不變','stays')}<td class="m">${S(v[i])}1</tr>`).join('');
+ $('nres').innerHTML=`<p class="m">${v.map(x=>'('+S(x)+'1)').join('+')} ＝ ${sg(sum)}</p>`+LP(`x 有 ${6-k} 個，不變號；y 有 ${k} 個，變號。所以`,`${6-k} x’s keep the sign and ${k} y’s flip it, so`)+`<p><b class="m">${sg(sum)} ＝ (${sg(l)}) × (${S(W(p,t))}1)</b></p>`;
+ $('lv').innerHTML=`<tr><th>${L('項','Term')}<th>${L('卦數','Count')}<th>${L('x 數 − y 數','x’s − y’s')}<th>${L('特徵值','Eigenvalue')}</tr>`+seven.map(j=>`<tr class="${j===k?'on':''}"><td class="m">${mono(j)}<td>${C6[j]}<td class="m">${6-j} − ${j}<td class="m">${sg(6-2*j)}</tr>`).join('');
+ const f=(a,n)=>n?'('+a+')'+(n>1?SP[n]:''):'';
+ $('kr').innerHTML=L('陰不變號，每個 x 位給 (x+y)；陽會變號，每個 y 位給 (x−y)。','Yin keeps the sign: each x gives (x+y). Yang flips it: each y gives (x−y).')+`<b>${f('x+y',6-k)}${f('x−y',k)}</b><br>`+seven.map(j=>{const g=A.filter(u=>pop(u)===j),m=g.filter(u=>W(p,u)<0).length,a=g.length-m;return `${mono(j)}：${a} 個＋ ${m} 個−　${a} − ${m} ＝ <b>${sg(a-m)}</b>`.replaceAll(' 個','×')}).join('<br>')}
+function table(){
+ $('tb').innerHTML=`<thead><tr><th>${L('方序','Square')}<th>${L('圓序','Circle')}<th>${L('文王序','King Wen')}<th>${L('卦','Hexagram')}<th>${L('展開項','Term')}<th>${L('合併後','Collected')}<th>${L('Walsh 函數','Walsh function')}<th>${L('矩陣列','Row')}<th>W(t)，t＝0…63</tr></thead><tbody>`+A.map(i=>srt?63-i:i).map(h=>`<tr data-r="${h}"><td>${h}<td>${63-h}<td>${kw(h)}<td><button data-p="${h}" data-g="fig">${N(h)}</button><td><button class="m" data-p="${h}" data-g="term">${word(h)}</button><td class="m">${mono(pop(h))}<td><button class="m" data-p="${h}" data-g="walsh">W${sub(h)}＝(−1)^(${expo(h)})</button><td><button data-p="${h}" data-g="matrix">${L(`第 ${h} 列`,'Row '+h)}</button><td class="m sg">${A.map(u=>(u&&!(u&7)?' ':'')+(W(h,u)<0?'−':'+')).join('')}</tr>`).join('')+'</tbody>';
+ document.querySelectorAll('#tsort button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===srt));mark()}
+function mark(){document.querySelectorAll('#tb tr[data-r]').forEach(r=>r.className=+r.dataset.r===p?'on':'');document.querySelectorAll('#terms button,#like button').forEach(b=>b.className=+b.dataset.p===p?'on':'')}
+function show(){
+ const b=bits(p),n=pop(p),lo=T3[p>>3],up=T3[p&7],neg=A.filter(u=>W(p,u)<0).length;
+ $('nname').innerHTML=N(p);map();
+ $('card').innerHTML=`<svg viewBox="0 0 84 84">${hexa(p,0,0,84,84)}</svg><div><strong>${N(p)}</strong><span class="m">${b.join('')}　${word(p)}</span><br>${L(`下${lo[0]}上${up[0]}，方序 ${p}，圓序 ${63-p}，文王序 ${kw(p)}`,`${lo[1]} below, ${up[1]} above; square ${p}, circle ${63-p}, King Wen ${kw(p)}`)}</div>`;
+ $('paint').innerHTML=LP(`圖上的紅白，就是它的 Walsh 函數 W${sub(p)}：白 ＋1，紅 −1。`+(p?`圓上正對面都${n%2?'反色':'同色'}，因為它有 ${n} 個陽爻。`:'坤沒有陽爻，所以全白。'),`The colours show its Walsh function W${sub(p)}: white +1, red −1. `+(p?`Opposite cells on the circle all ${n%2?'differ':'match'}, because it has ${n} yang line${n>1?'s':''}.`:'Kūn has no yang lines, so everything is white.'));
+ $('six').innerHTML=b.map((v,i)=>`<button data-p="${p^w6[i]}" aria-label="翻${YZ[i]} Flip line ${i+1}"><small>${YL(i)}</small><span class="m" style="font-size:18px">(${v?'<i>x</i>+<u>y</u>':'<u>x</u>+<i>y</i>'})</span><small>${v?L('陽 1','yang 1'):L('陰 0','yin 0')}</small></button>`).join('');
+ $('pcalc').innerHTML=`${nv(p)} ＝ ${word(p)} ＝ ${b.join('')}<br>${L('方序','Square position')}＝ ${b.map((v,i)=>v+'×'+w6[i]).join(' + ')}<br>＝ ${b.map((v,i)=>v*w6[i]).join(' + ')} ＝ <b>${p}</b><br>${L('圓序','Circle position')}＝ 63 − ${p} ＝ <b>${63-p}</b><br>${L('合併後','Collected')}＝ <b>${mono(n)}</b>，× ${C6[n]}`;
+ $('wt').innerHTML=L(`Walsh 函數 W${sub(p)}：${nm(p)}`,`Walsh function W${sub(p)}: ${py(p)}`);
+ $('wcalc').innerHTML=`${word(p)} → ${b.map(v=>v?'(＋,−)':'(＋,＋)').join('⊗')}<br>${L('代入一卦 t ＝ t₁t₂t₃t₄t₅t₆，t₁ 是初爻：','Input hexagram t = t₁t₂t₃t₄t₅t₆, with t₁ the bottom line:')}W${sub(p)}(t) ＝ ${b.map((v,i)=>`(−1)^(${v}·t${SB[i+1]})`).join(' × ')}<br>＝ <b>(−1)^(${expo(p)})</b>`;
+ steps();wave();
+ $('wnote').innerHTML=LP(`橫軸是代入的卦，照方序 0 到 63。＋1 有 ${64-neg} 格，−1 有 ${neg} 格，全程變號 ${seqn(p)} 次。`,`The horizontal axis is the input hexagram, square order 0 to 63. There are ${64-neg} cells of +1 and ${neg} of −1, with ${seqn(p)} sign changes.`);
+ $('mt').innerHTML=L(`Walsh 矩陣第 ${p} 列：${nm(p)}`,`Walsh matrix, row ${p}: ${py(p)}`);matrix();cellv();eigen();
+ $('rh').innerHTML=L(`第 ${p} 列的 64 個值`,`The 64 values of row ${p}`);
+ const th=c=>`<th>${L(c[0],c[1])}`;
+ $('rowout').innerHTML=`<table><tr><th>${L('下＼上','Low＼Up')}${T3.map(th).join('')}</tr>${T3.map((c,r)=>`<tr>${th(c)}${T3.map((_,k)=>`<td class="m">${S(W(p,r*8+k))}1`).join('')}</tr>`).join('')}</table>`;mark()}
+const pick=(h,go)=>{p=h;show();if(go)$(go).scrollIntoView()};
+function setLang(l){root.dataset.l=l;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));wave();try{localStorage.setItem('ybw-lang',l)}catch(e){}}
+$('terms').innerHTML=A.map(h=>`<button data-p="${h}" data-g="walsh"><span class="m">${word(h)}</span><small>${h} ${N(h)}</small></button>`).join('');
+$('like').innerHTML=seven.map(k=>{const g=A.filter(h=>pop(h)===k);return `<div><b class="m">${g.length>1?g.length:''}${mono(k)}</b><p>${g.map(h=>`<button data-p="${h}" data-g="walsh">${N(h)}</button>`).join('')}</p></div>`}).join('');
+$('rs').innerHTML=$('cs').innerHTML=A.map(h=>`<option value="${h}">${h} ${nv(h)}</option>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)pick(+b.dataset.p,b.dataset.g||'term')});
+$('map').addEventListener('keydown',e=>{const b=e.target.closest('[data-p]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+b.dataset.p,'term')}});
+$('prev').onclick=()=>pick((p+63)%64);$('next').onclick=()=>pick((p+1)%64);
+$('rs').onchange=e=>pick(+e.target.value);$('cs').onchange=e=>{t=+e.target.value;matrix();cellv();eigen()};
+$('ord').onclick=e=>{const b=e.target.closest('button');if(b){ord=+b.dataset.o;matrix()}};
+$('tsort').onclick=e=>{const b=e.target.closest('button');if(b){srt=+b.dataset.s;table()}};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
+$('mx').onclick=e=>{const r=$('mx').getBoundingClientRect(),f=v=>Math.max(0,Math.min(63,Math.floor(v*64)));t=matrix.C[f((e.clientX-r.left)/r.width)];pick(matrix.R[f((e.clientY-r.top)/r.height)])};
+let l0='both';try{l0=localStorage.getItem('ybw-lang')||l0}catch(e){}
+table();show();setLang(['both','zh','en'].includes(l0)?l0:'both');const ro=new ResizeObserver(wave);ro.observe($('wave'));
+}
+</script></body></html>
