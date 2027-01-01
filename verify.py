@@ -4,6 +4,7 @@ Exhaustive checks of every identity in Six Lines, One Structure. Standard librar
     python verify.py
 """
 import re
+from fractions import Fraction
 from itertools import product
 from math import comb
 from pathlib import Path
@@ -93,4 +94,51 @@ def layered(k):
 
 check("分層和＝(x+y)^(6−k)(x−y)^k 的係數", "layer sums = coefficients of (x+y)^(6-k)(x-y)^k",
       all(layered(k) for k in B))
+
+# 5 對偶 Duality：窮舉 64 卦的全部 2825 個子群 over all 2825 subgroups
+subs, new = {frozenset([0])}, {frozenset([0])}
+while new:
+    new = {S | {s ^ g for s in S} for S in new for g in B if g not in S} - subs
+    subs |= new
+dual = lambda S: frozenset(k for k in B if all(W[k][h] == 1 for h in S))
+count = lambda S: [sum(pop(h) == j for h in S) for j in range(7)]
+
+
+def macwilliams(S):
+    total = [0] * 7
+    for j, a in enumerate(count(S)):
+        poly = [a]
+        for i in range(6):
+            poly = times(poly, -1 if i < j else 1)
+        total = [u + v for u, v in zip(total, poly)]
+    return [Fraction(v, len(S)) for v in total]
+
+
+check("|C|·|C⊥| = 64 且 C⊥⊥ = C", "sizes multiply to 64, and the double dual is C",
+      len(subs) == 2825 and all(len(S) * len(dual(S)) == 64 and dual(dual(S)) == S for S in subs))
+check("一把尺在 C 上的總和是 |C| 或 0", "a ruler sums to |C| on C if it is in the dual, else 0",
+      all(sum(W[k][h] for h in S) == (len(S) if k in dual(S) else 0)
+          for S in (frozenset(9 * a for a in range(8)), frozenset([0, 63])) for k in B))
+check("MacWilliams 恆等式", "MacWilliams identity", all(macwilliams(S) == count(dual(S)) for S in subs))
+
+
+def pairings(left):
+    if not left:
+        yield []
+    for b in left[1:]:
+        for rest in pairings([i for i in left[1:] if i != b]):
+            yield [(left[0], b)] + rest
+
+
+def paired(pairs):
+    """每一對爻都相同的卦 hexagrams whose paired lines agree."""
+    return frozenset(h for h in B if all(f"{h:06b}"[i] == f"{h:06b}"[j] for i, j in pairs))
+
+
+PAIRS = list(pairings(list(range(6))))
+PURE = frozenset(ring.index(r) for r in ring if r[0] in UP)
+check("自對偶的卦組恰是六爻的 15 種配對", "self-dual sets are exactly the 15 pairings of six lines",
+      len(PAIRS) == 15 and {S for S in subs if dual(S) == S} == {paired(q) for q in PAIRS})
+check("八純卦＝依「應」配對（初四、二五、三上）", "pure hexagrams = the yìng pairing 1-4, 2-5, 3-6",
+      frozenset(63 - c for c in PURE) == paired([(0, 3), (1, 4), (2, 5)]) and dual(paired([(0, 3), (1, 4), (2, 5)])) == paired([(0, 3), (1, 4), (2, 5)]))
 print("\n全部成立 All checks passed.")

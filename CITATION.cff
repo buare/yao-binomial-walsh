@@ -3,7 +3,7 @@ message: "若使用本專案，請引用以下資訊。If you use this project, 
 title: "六爻同構 Six Lines, One Structure"
 abstract: "中國卦爻傳統與二項式、Walsh 函數的現代表達，中英對照。The Chinese hexagram tradition in the modern language of binomials and Walsh functions: the 64 hexagrams, the expansion of (x+y)^6 and the 64×64 Walsh matrix are matched term by term, with an interactive bilingual page and exhaustive checks."
 type: software
-version: 1.0.0
+version: 1.1.0
 date-released: 2027-01-01
 license: MIT
 authors:

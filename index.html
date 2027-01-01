@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-l="both"><head><meta charset="utf-8">
 <title>六爻同構 Six Lines, One Structure</title>
-<meta name="claude:search" content="中英對照的互動網頁：伏羲六十四卦圓圖與方圖、(x+y)^6 不合併展開、64 個 Walsh 函數、64×64 Walsh 矩陣、特徵值。點一卦就逐段跳轉，可以翻爻，每步計算都寫出來。白底黑墨配硃紅。Bilingual Chinese and English interactive explorer linking I Ching hexagrams, the binomial expansion and the Walsh-Hadamard matrix.">
+<meta name="claude:search" content="中英對照的互動網頁：伏羲六十四卦圓圖與方圖、(x+y)^6 不合併展開、64 個 Walsh 函數、64×64 Walsh 矩陣、特徵值、對偶。點一卦就逐段跳轉，可以翻爻，每步計算都寫出來。白底黑墨配硃紅。Bilingual Chinese and English interactive explorer linking I Ching hexagrams, the binomial expansion and the Walsh-Hadamard matrix.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
@@ -34,7 +34,7 @@ nav a{color:#fff;text-decoration:none;flex:none;padding:8px;white-space:nowrap;l
 #lang{display:flex;flex:none;gap:4px;margin-left:auto}#lang [aria-pressed=true]{background:#fff!important;color:#141212!important}
 </style>
 <nav aria-label="導覽 Navigation"><button id="prev" aria-label="前一卦 Previous hexagram">‹</button><b id="nname"></b><button id="next" aria-label="後一卦 Next hexagram">›</button>
-<a href="#fig"><span lang="zh">圖</span><span lang="en">Chart</span></a><a href="#term"><span lang="zh">展開</span><span lang="en">(x+y)⁶</span></a><a href="#walsh"><span lang="zh">函數</span><span lang="en">Function</span></a><a href="#matrix"><span lang="zh">矩陣</span><span lang="en">Matrix</span></a><a href="#eigen"><span lang="zh">特徵值</span><span lang="en">Eigenvalue</span></a><a href="#all"><span lang="zh">總表</span><span lang="en">Table</span></a>
+<a href="#fig"><span lang="zh">圖</span><span lang="en">Chart</span></a><a href="#term"><span lang="zh">展開</span><span lang="en">(x+y)⁶</span></a><a href="#walsh"><span lang="zh">函數</span><span lang="en">Function</span></a><a href="#matrix"><span lang="zh">矩陣</span><span lang="en">Matrix</span></a><a href="#eigen"><span lang="zh">特徵值</span><span lang="en">Eigenvalue</span></a><a href="#dual"><span lang="zh">對偶</span><span lang="en">Dual</span></a><a href="#all"><span lang="zh">總表</span><span lang="en">Table</span></a>
 <div id="lang" role="group" aria-label="語言 Language"><button data-l="both">中英</button><button data-l="zh">中</button><button data-l="en">EN</button></div></nav>
 
 <style>
@@ -136,10 +136,35 @@ label{display:inline-flex;gap:8px;align-items:center}
 <p lang="zh">這就是六個互不干擾的兩態系統的配分函數，一爻一個系統。各爻若互相影響，就要另外加上成對的項。</p>
 <p lang="en">This is the partition function of six independent two-state systems, one per line. If the lines interact, pair terms have to be added.</p></div></div>
 <h3><span lang="zh">把這一列按陽爻數分層相加</span><span lang="en">Sum the row layer by layer</span></h3><div class="calc m" id="kr"></div>
+<div class="row"><a class="go" href="#dual"><span lang="zh">再往上一層：對偶</span><span lang="en">One level up: duality</span></a><a href="#fig"><span lang="zh">回到圖上</span><span lang="en">Back to the chart</span></a></div>
+</div></section>
+
+<style>
+#sets button{padding:4px 14px}#du{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,4vw,48px);margin:18px 0}#du svg{width:100%;max-width:440px;display:block}#du g[data-p]{cursor:pointer}#du h3{margin-top:0}
+#mw{white-space:nowrap}#mw th,#mw td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right;font-weight:400}#mw th:first-child,#mw td:first-child{text-align:left}#mw th{color:var(--mut);font-size:14px}#mw tr.sum td{border-top:2px solid var(--ink);font-weight:700}
+#pr{display:flex;flex-wrap:wrap;gap:8px}#pr button{padding:6px 10px;line-height:1.5}#pr .m{display:block;font-size:13px}
+</style>
+<section id="dual" class="wash"><div>
+<h2><span lang="zh">對偶：每一卦是點，也是尺</span><span lang="en">Duality: each hexagram is a point and a ruler</span></h2>
+<p lang="zh">當作位置，一卦是群 G＝(Z₂)⁶ 裡的一個點。當作 Walsh 函數，它是一把量全部 64 卦的尺。點有 64 個，尺也有 64 把，選定六爻的座標以後，兩邊是同一個群：G ≅ Ĝ。</p>
+<p lang="en">As a position, a hexagram is a point of the group G = (Z₂)⁶. As a Walsh function, it is a ruler that measures all 64 hexagrams. There are 64 points and 64 rulers, and once the six lines are fixed as coordinates the two sides are the same group: G ≅ Ĝ.</p>
+<p lang="zh">選一組對加法封閉的卦，問：哪些尺量它們全部得 ＋1？這些尺就是它的對偶。</p>
+<p lang="en">Take a set of hexagrams closed under addition and ask which rulers read +1 on all of them. Those rulers form its dual.</p>
+<div class="row" id="sets" role="group" aria-label="選一組卦 Choose a set"></div>
+<div id="du"></div><div id="dn"></div>
+<h3><span lang="zh">用目前這一卦當尺，量一遍</span><span lang="en">Measure the set with the current hexagram</span></h3><div class="calc" id="ruler"></div>
+<h3><span lang="zh">不用逐卦去量，從展開式直接算出對偶</span><span lang="en">Get the dual straight from the expansion</span></h3>
+<p lang="zh">先數這一組裡陽爻數為 j 的卦有幾個，記作 A<sub>j</sub>。再把 x 換成 x＋y、y 換成 x−y，除以卦數，得到的係數就是對偶各層的卦數。這是 MacWilliams 恆等式，現代糾錯碼的基本工具。</p>
+<p lang="en">Count the hexagrams in the set with j yang lines and call it A<sub>j</sub>. Replace x by x+y and y by x−y, then divide by the size of the set. The coefficients count the dual, layer by layer. This is the MacWilliams identity, a basic tool of error-correcting codes.</p>
+<div class="calc m" id="mwf"></div><div class="scroll"><table id="mw"></table></div>
+<h3><span lang="zh">自對偶，就是把六爻兩兩配對</span><span lang="en">Self-dual means pairing up the six lines</span></h3>
+<p lang="zh">八純卦上下相同：初與四同、二與五同、三與上同。這三對，正是易學所說的「應」。六爻兩兩配對共有 5×3×1＝15 種配法，每一種配法都給出一組八個卦，每一組的對偶都是自己。除此以外，64 卦裡再沒有別的自對偶組。八純卦是其中依「應」配對的那一組。</p>
+<p lang="en">In the eight pure hexagrams both trigrams agree: line 1 matches 4, line 2 matches 5, line 3 matches 6. These are the pairs the Yijing tradition calls <i>yìng</i> (correspondence). Six lines can be paired in 5×3×1 = 15 ways. Each way gives a set of eight hexagrams that is its own dual, and there are no other self-dual sets among the 64. The pure hexagrams are the set that follows <i>yìng</i>.</p>
+<div class="calc m">(x²＋y²)³ ＝ x⁶＋3x⁴y²＋3x²y⁴＋y⁶<br>((x＋y)²＋(x−y)²)³ ÷ 8 ＝ (2x²＋2y²)³ ÷ 8 ＝ (x²＋y²)³</div>
 <div class="row"><a class="go" href="#all"><span lang="zh">到 64 列總表</span><span lang="en">Go to the full table</span></a><a href="#fig"><span lang="zh">回到圖上</span><span lang="en">Back to the chart</span></a></div>
 </div></section>
 
-<section class="wash"><div><h2><span lang="zh">同一個群，三種寫法</span><span lang="en">One group, three notations</span></h2>
+<section><div><h2><span lang="zh">同一個群，三種寫法</span><span lang="en">One group, three notations</span></h2>
 <p lang="zh">六爻逐爻相加（同則陰、異則陽），64 卦就成為群 (Z₂)⁶。卦圖用爻寫它，(x+y)⁶ 用字母寫它，Walsh 矩陣用 ±1 寫它的特徵表。群一定，特徵表就跟著定。</p>
 <p lang="en">Add hexagrams line by line (same gives yin, different gives yang) and the 64 form the group (Z₂)⁶. The chart writes it in lines, (x+y)⁶ writes it in letters, and the Walsh matrix writes its character table in ±1. Fix the group and the character table is fixed with it.</p>
 <div class="calc m">W_k(s⊕t) ＝ W_k(s) · W_k(t)<br>泰 Tài 111000 ⊕ 既濟 Jìjì 101010 ＝ 010010 坎 Kǎn<br>k ＝ 乾 Qián 111111：(−1)³ × (−1)³ ＝ (−1)² ＝ ＋1</div>
@@ -154,9 +179,9 @@ label{display:inline-flex;gap:8px;align-items:center}
 
 <style>
 #tb{white-space:nowrap}#tb th{text-align:left;font-size:14px;color:var(--mut);font-weight:400}#tb th,#tb td{padding:2px 10px 2px 0;border-bottom:1px solid var(--line)}
-#tb button{border:0;background:none;padding:0 4px;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}#tb button:hover{text-decoration-color:var(--rt)}#tb tr.on{background:var(--wash);box-shadow:inset 0 0 0 2px var(--rt)}#tb .sg{font-size:13px}
+#tb button{border:0;background:none;padding:0 4px;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}#tb button:hover{text-decoration-color:var(--rt)}#tb tr.on{background:var(--bg);box-shadow:inset 0 0 0 2px var(--rt)}#tb .sg{font-size:13px}
 </style>
-<section id="all"><div><h2><span lang="zh">六十四列總表</span><span lang="en">All 64 rows</span></h2>
+<section id="all" class="wash"><div><h2><span lang="zh">六十四列總表</span><span lang="en">All 64 rows</span></h2>
 <p lang="zh">卦名、展開項、函數、矩陣列都可以點，各自跳到那一段。最右邊 64 個正負號照方序排，64 列合起來就是完整的矩陣。文王序是通行本《周易》的卦序。</p>
 <p lang="en">Click a name, term, function or row to jump to that section. The 64 signs on the right follow the square order, so the 64 rows together are the whole matrix. King Wen numbers give the order of the received Zhouyi.</p>
 <div class="row" id="tsort" role="group" aria-label="總表次序 Table order"><button data-s="0"><span lang="zh">方圖：坤、剝、比…</span><span lang="en">Square: Kūn, Bō, Bǐ…</span></button><button data-s="1"><span lang="zh">圓圖：乾、夬、大有…</span><span lang="en">Circle: Qián, Guài, Dàyǒu…</span></button></div>
@@ -225,17 +250,37 @@ function show(){
  $('wcalc').innerHTML=`${word(p)} → ${b.map(v=>v?'(＋,−)':'(＋,＋)').join('⊗')}<br>${L('代入一卦 t ＝ t₁t₂t₃t₄t₅t₆，t₁ 是初爻：','Input hexagram t = t₁t₂t₃t₄t₅t₆, with t₁ the bottom line:')}W${sub(p)}(t) ＝ ${b.map((v,i)=>`(−1)^(${v}·t${SB[i+1]})`).join(' × ')}<br>＝ <b>(−1)^(${expo(p)})</b>`;
  steps();wave();
  $('wnote').innerHTML=LP(`橫軸是代入的卦，照方序 0 到 63。＋1 有 ${64-neg} 格，−1 有 ${neg} 格，全程變號 ${seqn(p)} 次。`,`The horizontal axis is the input hexagram, square order 0 to 63. There are ${64-neg} cells of +1 and ${neg} of −1, with ${seqn(p)} sign changes.`);
- $('mt').innerHTML=L(`Walsh 矩陣第 ${p} 列：${nm(p)}`,`Walsh matrix, row ${p}: ${py(p)}`);matrix();cellv();eigen();
+ $('mt').innerHTML=L(`Walsh 矩陣第 ${p} 列：${nm(p)}`,`Walsh matrix, row ${p}: ${py(p)}`);matrix();cellv();eigen();dual();
  $('rh').innerHTML=L(`第 ${p} 列的 64 個值`,`The 64 values of row ${p}`);
  const th=c=>`<th>${L(c[0],c[1])}`;
  $('rowout').innerHTML=`<table><tr><th>${L('下＼上','Low＼Up')}${T3.map(th).join('')}</tr>${T3.map((c,r)=>`<tr>${th(c)}${T3.map((_,k)=>`<td class="m">${S(W(p,r*8+k))}1`).join('')}</tr>`).join('')}</table>`;mark()}
-const pick=(h,go)=>{p=h;show();if(go)$(go).scrollIntoView()};
+const SETS=[
+ ['八純卦','Eight pure',h=>(h>>3)===(h&7),'上下卦相同，正好是方圖的對角線。','Both trigrams are equal; the set is the diagonal of the square.'],
+ ['坤、乾','Kūn, Qián',h=>h===0||h===63,'量乾得 ＋1，尺要有偶數個陽爻。','A ruler reads +1 on Qián when it has an even number of yang lines.'],
+ ['陽爻數為偶','Even yang',h=>pop(h)%2===0,'和上一組互為對偶。','This set and {Kūn, Qián} are dual to each other.'],
+ ['下卦為坤','Kūn below',h=>(h>>3)===0,'下卦全陰，只有上卦能讓尺變號，所以尺的上卦必須是坤：橫排的對偶是直排。','The lower trigram is all yin, so only the upper one can flip a ruler. The ruler’s upper trigram must be Kūn: the dual of a row is a column.'],
+ ['全部 64 卦','All 64',h=>true,'只有坤這把尺處處是 ＋1。','Only the ruler Kūn reads +1 everywhere.']];
+let st=0;
+const times=(a,c)=>{const o=Array(a.length+1).fill(0);a.forEach((v,i)=>{o[i]+=v;o[i+1]+=c*v});return o};
+function dual(){
+ const C=A.filter(SETS[st][2]),D=A.filter(k=>C.every(h=>W(k,h)>0)),n=C.length,same=C.join()===D.join();
+ const sq=(X,c)=>`<svg viewBox="0 0 472 472" role="group">${A.map(h=>{const on=X.includes(h),x=4+(h&7)*58,y=4+(h>>3)*58;return `<g data-p="${h}" data-g="stay" tabindex="0" role="button" aria-label="${nv(h)}"><title>${nv(h)}</title><rect x="${x}" y="${y}" width="54" height="54" fill="${on?c:'var(--bg)'}" stroke="var(--line)"/><g opacity="${on?1:.28}">${hexa(h,x+8,y+8,38,38,on?(c==='var(--ink)'?'var(--bg)':'#fff'):'var(--ink)')}</g>${h===p?`<rect x="${x-1}" y="${y-1}" width="56" height="56" fill="none" stroke="var(--rt)" stroke-width="4"/>`:''}</g>`}).join('')}</svg>`;
+ $('sets').innerHTML=SETS.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===st}">${L(q[0],q[1])}</button>`).join('');
+ $('du').innerHTML=`<div><h3>${L(`選的這一組 C：${n} 卦`,`The set C: ${n}`)}</h3>${sq(C,'var(--red)')}</div><div><h3>${L(`它的對偶 C⊥：${D.length} 卦`,`Its dual C⊥: ${D.length}`)}</h3>${sq(D,'var(--ink)')}</div>`;
+ $('dn').innerHTML=LP(`${SETS[st][3]}卦數相乘 ${n}×${D.length}＝64。`+(same?'<b>兩邊一模一樣：這一組的對偶就是自己。</b>':''),`${SETS[st][4]} Sizes multiply to ${n}×${D.length} = 64.`+(same?' <b>The two sides are identical: this set is its own dual.</b>':''));
+ const v=C.map(h=>W(p,h)),pl=v.filter(x=>x>0).length,inD=D.includes(p);
+ $('ruler').innerHTML=(n<9?`<div id="pr">${C.map((h,i)=>`<button data-p="${p}" data-t="${h}" data-g="matrix">${N(h)}<span class="m">${bits(p).map((a,j)=>a*bits(h)[j]).join('+')}＝${pop(p&h)} → ${S(v[i])}1</span></button>`).join('')}</div>`:'')+LP(`尺：${nm(p)} W${sub(p)}。得 ＋1 的有 ${pl} 卦，得 −1 的有 ${n-pl} 卦，相加 ${pl} − ${n-pl} ＝ <b>${2*pl-n}</b>。`+(inD?`等於卦數，所以${nm(p)}在對偶裡。`:`正負抵消成 0，所以${nm(p)}不在對偶裡。`),`Ruler: ${py(p)} W${sub(p)}. It reads +1 on ${pl} and −1 on ${n-pl}; ${pl} − ${n-pl} = <b>${2*pl-n}</b>. `+(inD?`That equals the size of the set, so ${py(p)} is in the dual.`:`The signs cancel, so ${py(p)} is not in the dual.`));
+ const a=seven.map(j=>C.filter(h=>pop(h)===j).length),pw=(q,e)=>e?`(${q})${e>1?SP[e]:''}`:'',row=j=>{let c=[1];for(let i=0;i<6;i++)c=times(c,i<j?-1:1);return c.map(z=>z*a[j])},use=seven.filter(j=>a[j]),sum=seven.map(m=>use.reduce((q,j)=>q+row(j)[m],0)),poly=c=>seven.filter(j=>c[j]).map(j=>(c[j]>1?c[j]:'')+mono(j)).join('＋');
+ $('mwf').innerHTML=`C：${poly(a)}<br>C⊥：${poly(sum.map(z=>z/n))}`;
+ $('mw').innerHTML=`<tr><th>${L('代換後逐項展開','Substitute and expand')}${seven.map(j=>`<th class="m">${mono(j)}`).join('')}</tr>`+use.map(j=>`<tr><td class="m">${a[j]>1?a[j]:''}${pw('x+y',6-j)}${pw('x−y',j)}${row(j).map(z=>`<td class="m">${sg(z)}`).join('')}</tr>`).join('')+`<tr class="sum"><td>${L('相加','Sum')}${sum.map(z=>`<td class="m">${z}`).join('')}</tr><tr><td>${L(`除以 ${n}`,`Divide by ${n}`)}${sum.map(z=>`<td class="m">${z/n}`).join('')}</tr><tr><td>${L('實際去數 C⊥','Counted in C⊥')}${seven.map(j=>`<td class="m">${D.filter(h=>pop(h)===j).length}`).join('')}</tr>`}
+const pick=(h,go)=>{p=h;show();if(go&&go!=='stay')$(go).scrollIntoView()};
 function setLang(l){root.dataset.l=l;document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));wave();try{localStorage.setItem('ybw-lang',l)}catch(e){}}
 $('terms').innerHTML=A.map(h=>`<button data-p="${h}" data-g="walsh"><span class="m">${word(h)}</span><small>${h} ${N(h)}</small></button>`).join('');
 $('like').innerHTML=seven.map(k=>{const g=A.filter(h=>pop(h)===k);return `<div><b class="m">${g.length>1?g.length:''}${mono(k)}</b><p>${g.map(h=>`<button data-p="${h}" data-g="walsh">${N(h)}</button>`).join('')}</p></div>`}).join('');
 $('rs').innerHTML=$('cs').innerHTML=A.map(h=>`<option value="${h}">${h} ${nv(h)}</option>`).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)pick(+b.dataset.p,b.dataset.g||'term')});
-$('map').addEventListener('keydown',e=>{const b=e.target.closest('[data-p]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+b.dataset.p,'term')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){if(b.dataset.t)t=+b.dataset.t;pick(+b.dataset.p,b.dataset.g||'term')}});
+$('sets').onclick=e=>{const b=e.target.closest('button');if(b){st=+b.dataset.i;dual()}};
+for(const i of['map','du'])$(i).addEventListener('keydown',e=>{const b=e.target.closest('[data-p]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+b.dataset.p,b.dataset.g||'term')}});
 $('prev').onclick=()=>pick((p+63)%64);$('next').onclick=()=>pick((p+1)%64);
 $('rs').onchange=e=>pick(+e.target.value);$('cs').onchange=e=>{t=+e.target.value;matrix();cellv();eigen()};
 $('ord').onclick=e=>{const b=e.target.closest('button');if(b){ord=+b.dataset.o;matrix()}};

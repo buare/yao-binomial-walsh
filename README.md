@@ -110,6 +110,48 @@ Fix the group and its character table is fixed; only the ordering of rows and co
 
 Notation changes; structure does not. In the same way, the *fangcheng* procedure in the *Nine Chapters on the Mathematical Art* eliminates unknowns with counting rods, and it is the same algorithm later called Gaussian elimination.
 
+## 對偶：每一卦是點，也是尺 · Duality: point and ruler
+
+當作位置，一卦是群 G＝(Z₂)⁶ 裡的一個點；當作 Walsh 函數，它是一把量全部 64 卦的尺。選定六爻的座標以後，兩邊是同一個群：
+
+As a position, a hexagram is a point of G = (Z₂)⁶. As a Walsh function it is a ruler that measures all 64. Once the six lines are fixed as coordinates, the two sides are the same group:
+
+$$G\cong\widehat G$$
+
+取一組對加法封閉的卦 C，量它們全部得 ＋1 的尺，合稱 C 的對偶 C⊥。兩者卦數相乘恆為 64。
+
+Take a set C of hexagrams closed under addition. The rulers that read +1 on all of C form its dual C⊥, and the two sizes always multiply to 64.
+
+| C | C⊥ | 卦數 Sizes |
+| --- | --- | :---: |
+| 坤、乾 Kūn, Qián | 陽爻數為偶的卦 hexagrams with an even number of yang lines | 2 × 32 |
+| 下卦為坤 Kūn below（方圖第一橫排 first row） | 上卦為坤 Kūn above（方圖第一直排 first column） | 8 × 8 |
+| **八純卦 the eight pure hexagrams** | **八純卦自己 themselves** | 8 × 8 |
+
+**為什麼八純卦自對偶 Why the pure hexagrams are self-dual**
+
+```text
+純卦 pure hexagram = (a, a)，尺 ruler = (u, v)
+a·u + a·v = a·(u⊕v)
+對每個 a 都是偶數 even for every a  ⇔  u⊕v = 000  ⇔  u = v
+```
+
+從展開式也算得出來。把 x 換成 x+y、y 換成 x−y，再除以卦數（MacWilliams 恆等式）：
+
+The expansion gives the same answer. Replace x by x+y and y by x−y, then divide by the size of the set (the MacWilliams identity):
+
+```text
+八純卦 pure:  x⁶ + 3x⁴y² + 3x²y⁴ + y⁶ = (x²+y²)³
+代換 substitute: ((x+y)²+(x−y)²)³ = (2x²+2y²)³ = 8(x²+y²)³
+除以 8 divide by 8: (x²+y²)³
+```
+
+**自對偶與「應」 Self-duality and *yìng***
+
+八純卦初與四同、二與五同、三與上同，這三對正是易學所說的「應」。六爻兩兩配對共有 5×3×1 = 15 種，每一種給出一組自對偶的八個卦，此外再沒有別的自對偶組。八純卦是依「應」配對的那一組。
+
+In the pure hexagrams line 1 matches 4, line 2 matches 5 and line 3 matches 6, the pairs the Yijing tradition calls *yìng* (correspondence). Six lines can be paired in 5×3×1 = 15 ways. Each gives a self-dual set of eight, and there are no others. The pure hexagrams are the set that follows *yìng*.
+
 ## 通往物理 · A road to physics
 
 令 x = e^β、y = e^−β，展開式就一次列出全部特徵值與重數：
